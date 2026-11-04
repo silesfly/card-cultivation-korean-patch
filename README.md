@@ -6,7 +6,7 @@ Steam 게임 **Card Cultivation (修仙卡牌, App 2963600)** 비공식 한국�
 
 ### [⬇ 한글 패치 v1.0.3 다운로드](https://github.com/keyrose/Card-Cultivation-Korean/releases/download/v1.0.3/CardCultivation_KoreanPatch_v1.0.3.zip)
 
-([릴리스 페이지](https://github.com/keyrose/Card-Cultivation-Korean/releases/latest) · 게임 버전 2.3.0.11_beta 기준)
+([릴리스 페이지](https://github.com/keyrose/Card-Cultivation-Korean/releases/latest) · 게임 버전 2.3.0.15_beta 기준)
 
 1. 게임을 종료하고, zip 을 풀어 `CardCultivation_KoreanPatch.exe` 실행 → **1번(설치)**
 2. 게임 실행 → **설정(Options) → Language → `한국어`**
