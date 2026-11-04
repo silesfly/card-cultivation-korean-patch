@@ -65,7 +65,7 @@
 "CardDescTalents_4202": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=7> + 70;<br><sprite=28> - 1",
 "CardDescTalents_4203": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=7> + 15;<br>나의 <sprite=5> 상한 - 5",
 "CardDescTalents_4205": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=6> + 5;<br>나의 <sprite=5> 상한 - 10",
-"CardDescTalents_4206": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=6> + 15; <sprite=7> + 80;<br>법보, 영수, 괴뢰 사용 시의 기본 <sprite=5> 소모가 모두 2 증가;",
+"CardDescTalents_4206": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=6> + 15; <sprite=7> + 80;<br>법보, 영수, 괴뢰 사용 시의 기본 <sprite=5> 소모가 모두 1 증가;",
 "CardDescTalents_4207": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=6> + 10; <sprite=7> + 50;<br>나의 <sprite=28> - 1;",
 "CardDescTalents_4208": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=6> 및 <sprite=7> 각각 + 3;",
 "CardDescTalents_4230": "수련 후 다음 능력을 얻는다:<br>나의 <sprite=7> + 15;",

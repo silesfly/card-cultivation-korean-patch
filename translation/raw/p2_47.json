@@ -176,7 +176,7 @@
 "WeaponSkillDesc_6001": "전장에서 생물 카드(인물/영수, 소환 카드 제외)가 쓰러질 때마다 <color=#dfa320>독거미</color> 한 마리를 소환한다(매 턴 최대 5번 발동)",
 "WeaponSkillDesc_60010": "(패시브) 자신의 검은 행동할 때마다 4번 공격한다. 또한 자신이 쓰러지기 전까지 자신의 검은 3번 부활한다.",
 "WeaponSkillDesc_60011": "(패시브) 검이 <color=#dfa320>빛의 방패</color>를 잃으면 자신이 <color=#dfa320>빛의 방패</color>를 얻고, 자신이 <color=#dfa320>빛의 방패</color>를 잃으면 검이 <color=#dfa320>빛의 방패</color>를 얻는다",
-"WeaponSkillDesc_6002": "전장에서 카드가 쓰러질 때마다 적 하나를 2턴간 속박한다",
+"WeaponSkillDesc_6002": "전장에서 카드가 쓰러질 때마다 적 하나를 2턴간 속박한다; (한 전투에서 최대 3회 발동)",
 "WeaponSkillDesc_60020": "(패시브) 아군의 모든 카드가 <color=#dfa320>흡혈</color> 효과를 가진다",
 "WeaponSkillDesc_6003": "전장에 <sprite=26> 카드가 하나 있을 때마다 해골 괴뢰가 처음 주는 피해가 {0} 증가한다",
 "WeaponSkillDesc_6004": "영수 유형 카드에 피해를 입히면 중독을 부여한다",

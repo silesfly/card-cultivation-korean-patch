@@ -158,6 +158,7 @@ UI_CARD = {
     "type_InnerMonster": small_icon("마", (220, 30, 30), mask="sat", thresh=0.5),
     "type_Spell": small_icon("결"), "type_SummonCard": small_icon("소"),
     "type_wuxing_All": small_icon("전", W, mask="light", thresh=150, inset=0.2),
+    "type_wuxing_None": small_icon("무"), "type_wuxing_NoElem": small_icon("무"),
     "type_wuxing_Space": coin2("공", (225, 190, 120)),
     "type_wuxing_Time": coin2("시", (215, 165, 100)),
     "type_wuxing_Yang": coin2("양", (205, 180, 130), 0.34, 0.3, light_bg=True),

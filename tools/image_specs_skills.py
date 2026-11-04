@@ -275,8 +275,8 @@ def engraved(text, box, fill=(16, 34, 26), hi=(165, 220, 190, 220)):
 SKILLS.update({k: benming for k in (
     [f"47110{i:02d}" for i in range(1, 23)] + [f"47120{i:02d}" for i in range(1, 20)]
     + [f"47130{i:02d}" for i in range(1, 22)] + [f"47140{i:02d}" for i in range(1, 18)]
-    + [f"47150{i:02d}" for i in range(1, 23)] + [f"47160{i:02d}" for i in range(1, 16)]
-    + [f"47170{i:02d}" for i in range(1, 9)] + [f"47180{i:02d}" for i in range(1, 8)])})
+    + [f"47150{i:02d}" for i in range(1, 23)] + [f"47160{i:02d}" for i in range(1, 19)]
+    + [f"47170{i:02d}" for i in range(1, 10)] + [f"47180{i:02d}" for i in range(1, 10)])})
 SKILLS["4713020"] = chain(benming, engraved("현수", (105, 135, 134, 195)))   # 墨玉牌: 玄水
 SKILLS["4714008"] = chain(benming, ling((120, 143, 172, 216), text_box=(122, 150, 170, 210)))                 # 영패: 令
 
