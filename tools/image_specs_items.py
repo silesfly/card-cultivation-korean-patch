@@ -712,6 +712,7 @@ TEXTS = {
     "2105202": brush("날\n따라와", text_inset=0.1, scale=0.9),
     "2150001": brush("문검!", layout="v"),
     "2150004": brush("현검각\n입문"),
+    "2300303": brush("입구", layout="v"),  # 入口 (v2.4.0.2)
     "2302401": brush("최심부", layout="v"),
     "2304402": brush("거절", text_inset=0.2, scale=0.8),
     "2304403": brush("허락", text_inset=0.2, scale=0.8),
@@ -722,6 +723,7 @@ TEXTS = {
     "2321001": brush("파", fill=None),
     "2321002": brush("활", fill=None),
     "2345001": brush("승", text_inset=0.25, scale=0.8),
+    "2345005": brush("패", text_inset=0.25, scale=0.8),  # 败 (v2.4.0.2)
     "2346400": brush("가져\n가기", text_inset=0.15, scale=0.85),
     "2346420": brush("특성", layout="v"),
     "310": brush("대도", fill=(0, 0, 0), stroke=(255, 255, 255), stroke_w=0.07, bold=0.01, layout="diag", font="callig"),
