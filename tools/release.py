@@ -1,6 +1,6 @@
 """배포용 패치 설치 파일 만들기.
 
-python release.py <버전>      예: python release.py 2.4.0.2_beta-20261207  (게임 버전-업데이트 날짜)
+python release.py <버전>      예: python release.py 2.4.1.0_beta-20261218  (게임 버전-업데이트 날짜)
 
 1. build.py 를 돌리면서 바꾼 이미지를 모두 모은다
 2. dist/payload/ 에 번역(ko.json), 이미지(PNG, 중복 제거), 한글 글꼴, manifest.json 작성
@@ -128,7 +128,7 @@ def make_exe(version):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args or args[0].startswith("--"):
-        sys.exit("사용법: python release.py <버전> [--exe-only]   예: 2.4.0.2_beta-20261207")
+        sys.exit("사용법: python release.py <버전> [--exe-only]   예: 2.4.1.0_beta-20261218")
     ver = args[0]
     if "--exe-only" not in args:
         make_payload(ver)

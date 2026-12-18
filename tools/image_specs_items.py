@@ -310,14 +310,20 @@ def _text_rect(arr, box, mode, thresh, k, layout, pad, ang=None, edge=0.4, maxc=
 def label(text, seed=None, mode="darker", thresh=35, tol=None, fill=None, font="callig", bold=0.03, stroke=None,
           stroke_w=0.0, dilate=1, k=11, margin=(0.12, 0.06), scale=1.0, layout="v", glow=None, dx=0, dy=0,
           close=3, shrink=2, clip=None, rect=None, find=None, aspect=(1.6, 9), wlim=(9, 70), box=None,
-          pad=(1.3, 1.12), ang=None, edge=0.4, erase=(1.0, 1.0), maxc=48, line=None, debug=False):
+          pad=(1.3, 1.12), ang=None, edge=0.4, erase=(1.0, 1.0), maxc=48, line=None, debug=False, clear_corner=None):
     """seed 가 가리키는 띠(단색 직사각형, 기울어져도 됨)를 찾아 그 안의 글자를 지우고 한국어를 쓴다.
 
-    mode: darker(띠보다 어두운 글자) / lighter(밝은 글자)
+    mode: darker(띠보다 어두운 글자) / lighter(밝은 글자) / wood(목판의 불꽃 글자)
     margin: (폭 방향, 길이 방향) 띠 가장자리 여백 비율
     """
     def f(img):
         arr = np.array(img.convert("RGBA"))
+        # 2.4.1.0 원화의 분리된 생성기 표시만 제거. 본체가 경계에 닿으면 보존한다.
+        if clear_corner and img.size == (300, 326):
+            x, y = clear_corner
+            alpha = arr[..., 3]
+            if not alpha[y, x:].any() and not alpha[y:, x].any():
+                alpha[y:, x:] = 0
         rr = rect
         if line is not None:  # (첫 글자 중심 x, y, 끝 글자 중심 x, y, 글자 크기)
             lx0, ly0, lx1, ly1, lw = line
@@ -350,7 +356,12 @@ def label(text, seed=None, mode="darker", thresh=35, tol=None, fill=None, font="
             diff = _lum(bgimg) - lum
         else:
             diff = lum - _lum(bgimg)
-        m = (diff > thresh) & lm
+        if mode == "wood":
+            # 목판의 붉은 불꽃, 밝은 중심과 짙은 외곽선만 보간한다.
+            r, g, b = rgb0.astype(np.int16).transpose(2, 0, 1)
+            m = lm & ((r - g > 75) | (g - b > 70) | (g < 92) | (r > 240))
+        else:
+            m = (diff > thresh) & lm
         if _DEBUG[0]:
             print("  strokes", int(m.sum()))
         col = fill
@@ -363,7 +374,10 @@ def label(text, seed=None, mode="darker", thresh=35, tol=None, fill=None, font="
         mk &= cv2.dilate(lm.astype(np.uint8) * 255, np.ones((3, 3), np.uint8))
         # 띠 색으로 메움 (닫힘/열림 결과 + 경계 부드럽게)
         kk = k + 2 * dilate
-        fillimg = cv2.morphologyEx(rgb0, op, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kk, kk)))
+        if mode == "wood":
+            fillimg = cv2.inpaint(rgb0, mk, 4, cv2.INPAINT_TELEA)
+        else:
+            fillimg = cv2.morphologyEx(rgb0, op, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kk, kk)))
         fillimg = cv2.GaussianBlur(fillimg, (3, 3), 0)
         al = cv2.GaussianBlur(mk, (3, 3), 0).astype(np.float32)[..., None] / 255
         arr[..., :3] = (rgb0 * (1 - al) + fillimg * al).astype(np.uint8)
@@ -537,8 +551,8 @@ BOOKS = {
     "51308": label("신검보", rect=(197, 113, 85, 24, -15)),
     "51309": label("장봉결", (150, 127), mode="lighter"),
     "51351": label("분광검법", rect=(183, 128, 140, 28, -17), thresh=50, erase=(1.15, 1.0)),
-    "51410": label("열금결", rect=(169, 158, 116, 44, -2), thresh=30, erase=(1.3, 1.1)),
-    "51411": label("금봉양의결", rect=(225, 122, 126, 32, 0), thresh=30, erase=(1.5, 1.05)),
+    "51410": label("열금결", rect=(78, 154, 99, 31, 7), thresh=18, k=17, dilate=2),
+    "51411": label("금봉양의결", rect=(216, 120, 128, 32, -10), thresh=18, k=17, dilate=2),
     "51450": label("귀허검법", (115, 120), thresh=20),
     "51451": label("혈륙검법", (130, 75), thresh=25),
     "52102": label("백약보", (142, 122), mode="lighter"),
@@ -548,16 +562,16 @@ BOOKS = {
     "52204": label("단장경", (140, 135)),
     "52205": label("춘잠결", rect=(139, 113, 64, 18, 0), thresh=12),
     "52206": label("서오공", rect=(157, 117, 82, 28, 20), thresh=8, dilate=2),
-    "52208": label("화연결", (157, 135)),
-    "52209": label("낙앵결", rect=(176, 112, 140, 52, 18), thresh=30, erase=(1.4, 1.1)),
+    "52208": label("화연결", rect=(145, 134, 82, 32, 28), thresh=18, k=17, dilate=2),
+    "52209": label("낙앵결", rect=(195, 115, 125, 48, 27), thresh=18, k=17, dilate=2),
     "52306": label("독심경", (167, 112)),
     "52307": label("온령결", (137, 127)),
     "52308": label("청명진해", (150, 120)),
     "52309": label("황정내경", (165, 115), mode="darker"),
-    "52311": label("화서목", rect=(149, 122, 100, 34, 27), thresh=40),
-    "52312": label("귀근호원법", rect=(163, 140, 142, 32, -19), thresh=40),
-    "52411": label("만목귀령술", rect=(192, 125, 136, 30, 30), thresh=40),
-    "52412": label("혈령경", rect=(162, 143, 160, 56, 21), thresh=30, k=21, fill=(115, 22, 20), margin=(0.05, 0.05)),
+    "52311": label("화서목", rect=(151, 122, 90, 39, 29), thresh=18, k=17, dilate=2),
+    "52312": label("귀근호원법", rect=(157, 125, 99, 34, 26), thresh=18, k=17, dilate=2),
+    "52411": label("만목귀령술", rect=(193, 133, 128, 30, 26), thresh=18, k=17, dilate=2),
+    "52412": label("혈령경", rect=(162, 130, 102, 46, 26), thresh=18, k=17, dilate=2, fill=(53, 19, 20), clear_corner=(248, 301)),
     "53102": label("유심술", (163, 115)),
     "53201": label("지수공", rect=(135, 111, 78, 24, -6), thresh=30),
     "53202": label("회춘전", rect=(152, 126, 80, 28, 38)),
@@ -565,7 +579,7 @@ BOOKS = {
     "53204": label("인기경", rect=(175, 113, 82, 26, 27)),
     "53205": label("수원결", rect=(172, 118, 80, 28, 35), thresh=25),
     "53207": label("귀장술", rect=(160, 118, 90, 30, 29), mode="lighter", thresh=25),
-    "53209": label("윤원심법", rect=(145, 122, 152, 46, -18), k=21, margin=(0.05, 0.04)),
+    "53209": label("윤원심법", rect=(160, 127, 134, 43, 27), thresh=18, k=17, dilate=2),
     "53210": label("한영추혼록", rect=(165, 130, 128, 32, 26)),
     "53307": label("응진결", rect=(203, 120, 96, 32, -15), mode="lighter", thresh=25, erase=(1.6, 1.12)),
     "53308": label("창명결", rect=(154, 117, 96, 32, 32)),
@@ -573,7 +587,7 @@ BOOKS = {
     "53312": label("명흡술", rect=(162, 123, 116, 42, 32)),
     "53313": label("회광심결", rect=(151, 157, 86, 26, -33), thresh=30),
     "53314": label("동심전", rect=(130, 132, 70, 24, 3), thresh=30),
-    "53412": label("수일결", rect=(139, 113, 120, 44, -9), k=17),
+    "53412": label("수일결", rect=(157, 124, 89, 35, 31), thresh=18, k=17, dilate=2),
     "54102": label("쉬골공", rect=(130, 120, 80, 30, 26), mode="lighter"),
     "54201": label("분천결", rect=(137, 115, 78, 28, 0), thresh=25),
     "54202": label("현화단골록", rect=(145, 136, 138, 32, 32), mode="lighter"),
@@ -581,15 +595,15 @@ BOOKS = {
     "54204": label("분심검보", rect=(181, 123, 110, 32, 32)),
     "54205": label("분맥법", rect=(162, 118, 96, 32, 28), thresh=20),
     "54206": label("연혈술", rect=(196, 140, 82, 30, 29)),
-    "54208": label("연봉결", rect=(157, 71, 154, 48, 1), layout="h", k=21, margin=(0.06, 0.06)),
-    "54209": label("폭염결", rect=(146, 128, 110, 44, -6), k=17),
+    "54208": label("연봉결", rect=(183, 111, 85, 30, 29), thresh=18, k=17, dilate=2),
+    "54209": label("폭염결", rect=(181, 118, 81, 31, 29), thresh=18, k=17, dilate=2),
     "54306": label("분소결", rect=(170, 112, 84, 30, 24), mode="lighter", thresh=30),
     "54307": label("연신결", rect=(156, 108, 96, 32, 26), mode="lighter", thresh=30),
     "54308": label("연백결", rect=(194, 126, 92, 30, -30), mode="lighter", thresh=30),
-    "54311": label("화룡공", rect=(185, 206, 126, 48, 9), layout="h", k=21, margin=(0.06, 0.06)),
-    "54312": label("염식심법", rect=(202, 111, 122, 34, 35)),
-    "54410": label("구사공", rect=(158, 122, 110, 44, 35), k=17),
-    "54411": label("신신결", rect=(149, 131, 140, 48, -33), mode="lighter", k=17, scale=0.85, fill=(240, 120, 50)),
+    "54311": label("화룡공", rect=(179, 108, 85, 33, 27), thresh=18, k=17, dilate=2, clear_corner=(244, 263)),
+    "54312": label("염식심법", rect=(198, 109, 94, 26, 24), thresh=18, k=17, dilate=2, clear_corner=(212, 287)),
+    "54410": label("구사공", rect=(159, 112, 81, 31, 25), thresh=18, k=17, dilate=2),
+    "54411": label("신신결", rect=(155, 120, 135, 42, 25), erase=(1.15, 1.03), mode="wood", dilate=2, fill=(93, 37, 14), scale=0.9),
     "55102": label("금강권", rect=(163, 126, 88, 34, 18), mode="lighter"),
     "55201": label("진악결", rect=(137, 108, 72, 26, -7), thresh=25),
     "55202": label("혼원파장권", rect=(166, 124, 128, 32, 28), mode="lighter"),
@@ -597,28 +611,28 @@ BOOKS = {
     "55204": label("윤회경", line=(145, 103, 172, 147, 22)),
     "55205": label("어수결", line=(159, 93, 192, 147, 22), mode="lighter"),
     "55206": label("어룡변", line=(154, 87, 174, 140, 22), mode="lighter"),
-    "55211": label("반석공", line=(176, 52, 191, 97, 22)),
-    "55212": label("계수결", line=(105, 89, 168, 83, 24), layout="h", k=17),
+    "55211": label("반석공", rect=(185, 88, 78, 26, 24), thresh=18, k=17, dilate=2, clear_corner=(240, 310)),
+    "55212": label("계수결", rect=(145, 114, 85, 40, 27), thresh=18, k=17, dilate=2, clear_corner=(238, 310)),
     "55307": label("박룡진법", line=(125, 63, 197, 110, 22), layout="h", mode="lighter", thresh=25, fill=(235, 195, 70)),
     "55308": label("동혼경", line=(209, 90, 187, 133, 24), mode="lighter"),
     "55309": label("창벽경", line=(99, 60, 129, 113, 22), mode="lighter", thresh=20),
-    "55312": label("분신결", line=(198, 97, 220, 157, 22), thresh=30),
-    "55313": label("토영결", line=(125, 93, 179, 167, 44), k=21, margin=(0.05, 0.05)),
+    "55312": label("분신결", rect=(216, 150, 100, 36, 21), thresh=18, k=17, dilate=2),
+    "55313": label("토영결", rect=(161, 128, 98, 39, 30), thresh=18, k=17, dilate=2, clear_corner=(232, 276)),
     "56201": label("서혼비법", line=(101, 67, 132, 120, 24), mode="lighter", thresh=20, fill=(140, 25, 25)),
     "56202": label("음차현공", line=(153, 83, 191, 163, 26)),
     "56203": label("칠살경", line=(210, 101, 178, 147, 22)),
     "56204": label("쇄혼술", line=(100, 75, 136, 132, 24)),
-    "56205": label("역생겁전", line=(131, 80, 188, 162, 30), k=15),
+    "56205": label("역생겁전", rect=(158, 124, 111, 40, 26), thresh=18, k=17, dilate=2, clear_corner=(240, 310)),
     "56301": label("탈령천권", line=(217, 93, 218, 192, 26), thresh=30),
-    "56401": label("무장결", line=(143, 90, 175, 150, 28), k=15),
+    "56401": label("무장결", rect=(163, 120, 101, 39, 28), thresh=18, k=17, dilate=2, clear_corner=(237, 304)),
     "57101": label("칠성보전", line=(91, 62, 168, 115, 22), layout="h"),
     "57201": label("관성술", line=(222, 93, 222, 155, 24), thresh=30),
-    "57204": label("고본경", line=(176, 88, 154, 147, 32), k=15),
+    "57204": label("고본경", rect=(160, 105, 95, 35, 26), thresh=18, k=17, dilate=2),
     "57205": label("조식결", line=(152, 90, 178, 148, 24), k=15),
     "57206": label("연원보감", line=(148, 188, 206, 175, 20), layout="h"),
     "57302": label("연심결", line=(217, 90, 190, 138, 22), thresh=25),
     "57303": label("염신술", line=(208, 88, 190, 138, 22), mode="lighter"),
-    "57306": label("귀원보감", line=(178, 90, 218, 165, 26), k=15),
+    "57306": label("귀원보감", rect=(201, 125, 103, 32, 29), thresh=18, k=17, dilate=2, clear_corner=(241, 287)),
     "58301": label("천공경", line=(97, 68, 152, 102, 20), layout="h", mode="lighter", thresh=30),
     "52101": {"text": "목", "font": "callig", "mask": "darker", "thresh": 25, "box": (132, 86, 162, 128),
               "fill": (50, 150, 40), "dilate": 1, "bold": 0.03},
@@ -804,7 +818,8 @@ def keep_red(spec):  # 붉은 X 표시는 원본 그대로 위에 남긴다
 
 
 def contract(text):  # 낡은 계약서 아래쪽 'N年'
-    return {"text": text, "font": "brush", "mask": "dark", "thresh": 60, "box": (70, 178, 250, 250),
+    return {"text": text, "font": "brush", "mask": "dark", "thresh": 60, "box": (68, 174, 204, 248),
+            "text_box": (92, 181, 208, 242),
             "fill": (15, 12, 10), "dilate": 2, "bold": 0.02, "scale": 0.9}
 
 
