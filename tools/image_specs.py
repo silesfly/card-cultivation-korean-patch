@@ -3,6 +3,8 @@
 LOCALIZATION 은 Localization/*.dat (언어별 이미지) — 간체 중국어 이미지를 기준으로 만든 한국어
 이미지를 모든 언어 번들에 넣는다.
 """
+from pathlib import Path
+
 W = (255, 255, 255)
 CREAM = (233, 222, 186)
 BLACK = (0, 0, 0)
@@ -184,11 +186,93 @@ ART_CARD = {
                        "fill": (230, 60, 60), "stroke": BLACK, "stroke_w": 0.06, "dilate": 2},
 }
 
+def _qq_group(img):
+    """Common.dat/QQgroup: 흰 바탕 위 두 줄 안내 글씨를 한국어로 바꾼다."""
+    from imgedit import fit_text, relabel
+    out = img.convert("RGBA")
+    for box, thresh in [((144, 42, 478, 84), 250), ((144, 86, 344, 118), 248)]:
+        out = relabel(out, {"mask": "dark", "thresh": thresh, "box": box, "dilate": 2,
+                            "bg": (255, 255, 255, 255)})
+    for text, fill, x, y, bw, bh, sw in [
+        ("카패수선전 공식 커뮤니티", (0, 0, 0, 255), 152, 46, 318, 34, 0.02),
+        ("QQ 그룹: 739644053", (102, 102, 102, 255), 150, 90, 260, 22, 0.015),
+    ]:
+        t = fit_text(text, "callig", bw, bh, "h", fill, fill, sw, 1.0)
+        out.alpha_composite(t, (x, y + (bh - t.height) // 2))
+    return out
+
+
+def _play06(img):
+    """Common.dat/play06: 먹 번짐 위 밝은 세로 글씨(唤火诀)를 한국어로 바꾼다.
+
+    바탕이 검정·반투명 먹이 섞여 있어 인페인트 대신 가까운 바탕 픽셀을 복사해 메운다.
+    """
+    import cv2
+    import numpy as np
+    from PIL import Image
+    from imgedit import fit_text
+    arr = np.array(img.convert("RGBA"))
+    x0, y0, x1, y1 = 80, 52, 118, 142
+    sub = arr[y0:y1, x0:x1].copy()
+    lum = sub[..., :3].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+    mask = (sub[..., 3] > 40) & (lum > 150)
+    mask = cv2.dilate(mask.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    h, w = mask.shape
+    dirs = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy, dx) != (0, 0)]
+    filled, unknown = sub.copy(), mask.copy()
+    while unknown.any():
+        snap, nxt = filled.copy(), unknown.copy()
+        ys, xs = np.nonzero(unknown)
+        for y, x in zip(ys, xs):
+            for dy, dx in dirs:
+                ny, nx = y + dy, x + dx
+                if 0 <= ny < h and 0 <= nx < w and not unknown[ny, nx]:
+                    snap[y, x] = filled[ny, nx]
+                    nxt[y, x] = False
+                    break
+        if np.array_equal(nxt, unknown):
+            break
+        filled, unknown = snap, nxt
+    arr[y0:y1, x0:x1] = filled
+    out = Image.fromarray(arr)
+    t = fit_text("환화결", "callig", 31, 84, "v", (254, 247, 231, 255), None, 0, 1.0)
+    out.alpha_composite(t, (83 + (31 - t.width) // 2, 55 + (84 - t.height) // 2))
+    return out
+
+
+ASSETS = Path(__file__).parent / "image_assets"
+
+
+def _png_asset(name, size, *, opaque=False):
+    """image_assets 의 완성 PNG 를 읽고 크기·RGBA·불투명 규격을 검증한다."""
+    from PIL import Image
+    path = ASSETS / name
+    if not path.is_file():
+        raise FileNotFoundError(f"이미지 자산이 없습니다: {path}")
+    with Image.open(path) as im:
+        if im.size != size:
+            raise ValueError(f"{name}: 크기 {im.size} (기대 {size})")
+        if im.mode != "RGBA":
+            raise ValueError(f"{name}: 모드 {im.mode} (기대 RGBA)")
+        if opaque:
+            lo, _ = im.getchannel("A").getextrema()
+            if lo != 255:
+                raise ValueError(f"{name}: 완전 불투명이 아님 (min(alpha)={lo})")
+        return im.copy()
+
+
+def _logo_icon(img):
+    """Logos.dat/icon: 제작·검수한 한국어 로고 아이콘(1024×1024 RGBA, 완전 불투명)."""
+    return _png_asset("logos_icon_ko.png", (1024, 1024), opaque=True)
+
+
 UI_COMMON = {
     "spell": small_icon("결", mask="light", thresh=150, inset=0.1, fill=(250, 240, 230)),
     "unknown_talent": {"text": "미지", "font": "callig", "mask": "dark", "thresh": 42,
                        "box": (0.25, 0.3, 0.75, 0.8), "layout": "v", "fill": (35, 25, 15), "dilate": 1,
                        "bold": 0.02, "scale": 0.55},
+    "play06": _play06,
+    "QQgroup": _qq_group,
 }
 
 UI_TIMER = {
@@ -240,6 +324,7 @@ BY_BUNDLE.update({
     "ArtData/Card.dat": ART_CARD,
     "UI/UISprites/Common.dat": UI_COMMON,
     "UI/UISprites/Timer.dat": UI_TIMER,
+    "UI/UISprites/Logos.dat": {"icon": _logo_icon},
     "Effect.dat": EFFECT,
 })
 

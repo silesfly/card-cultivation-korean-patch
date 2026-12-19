@@ -2,9 +2,18 @@
 
 Steam 게임 **카패수선전(卡牌修仙传, Card Cultivation, App 2963600)**의 비공식 한국어 패치를 게임 업데이트에 맞춰 계속 배포하는 저장소입니다.
 
-현재 배포 버전은 **v2.4.1.0_beta-20261218**입니다. 게임 버전 **2.4.1.0_beta**의 **2026-12-18 업데이트**(Steam 빌드 `27473411`)에 대응합니다.
+현재 배포 버전은 **v2.4.1.0_beta-20261220**입니다. 게임 버전 **2.4.1.0_beta**의 **2026-12-18 업데이트**(Steam 빌드 `27473411`)에 대응하는 **2026-12-20 재배포판**입니다.
 
-[다운로드](https://github.com/silesfly/card-cultivation-korean-patch/releases/latest) · [업데이트 내역](RELEASE_NOTES_v2.4.1.0_beta-20261218.md)
+> **기배포 `v2.4.1.0_beta-20261218` 대비 변경 사항**
+>
+> - **P0 설치·복구 안정화** — 재설치 중에는 기존 패치와 교체 예정 패치의 해시를 따로 기록합니다. 중단되면 1번(설치)으로 다시 실행하세요. 남은 파일을 이어서 처리하고, 스팀 업데이트로 바뀐 파일은 새 원본으로 다시 백업합니다(빌드 ID가 없는 레거시 기록은 이전 기록 시각을 기준으로 판정하며, 설치가 끝날 때까지 그 시각을 갱신하지 않습니다).
+>   중단 상태에서 바로 2번(복구)을 실행하면 아직 처리하지 못한 새 원본 파일이 현재 파일 SHA-256 불일치로 감지되어 백업을 지우지 않고 보존합니다. 이 경우 1번으로 다시 설치하거나 스팀 무결성 검사 뒤 다시 설치하세요.
+>   상태·레거시 백업 읽기, 백업 폴더 탐색 또는 복구 검증에 실패하거나 미등록 파일이 있으면 백업을 지우지 않습니다.
+>   복구 후 백업 폴더 정리 중 오류가 발생해 일부만 남았을 수 있음(수동 확인 필요) 경고가 나오면 KoreanPatch_backup을 직접 확인하세요.
+> - **타 모드 BepInEx 보존** — 레거시 설치 기록(`cheat.json`)이 확인되면 2번 복구 시 전용 `CardCultivationCheat.dll`만 제거하고, 파일별 소유 기록이 없는 BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version은 보존합니다.
+> - **P1 이미지 3종** — `tools/image_specs.py`, `tools/image_assets/logos_icon_ko.png`: `UI/UISprites/Common.dat/play06`, `UI/UISprites/Common.dat/QQgroup`, `UI/UISprites/Logos.dat/icon` 한글화를 반영했습니다. `Logos.dat/icon`은 로드할 때 1024×1024·RGBA·완전 불투명(`min(alpha)=255`) 규격을 검증합니다. 이미지 사양은 `HEAD` 기준 1,679개에 신규 3종(`play06`, `QQgroup`, `Logos.dat/icon`)을 더해 총 1,682개입니다.
+
+[다운로드](https://github.com/silesfly/card-cultivation-korean-patch/releases/latest) · [업데이트 내역](https://github.com/silesfly/card-cultivation-korean-patch/releases/tag/v2.4.1.0_beta-20261220)
 
 ## 원작자와 이어받은 경위
 
@@ -24,14 +33,15 @@ Steam 게임 **카패수선전(卡牌修仙传, Card Cultivation, App 2963600)**
 ## 이어받기판에서 달라진 점
 
 - 버전 규칙: `v<게임 버전>-<대응한 게임 업데이트 날짜>` 형식을 씁니다. 원본의 `v1.0.x` 번호는 이어 쓰지 않습니다.
-- 원본 v1.0.4~v1.0.5에 있던 **치트 메뉴(BepInEx, F1)는 넣지 않습니다.** 원본으로 치트 메뉴를 설치했다면 이 판의 2번(원본으로 복구)이 남은 치트 플러그인과 그때 설치된 BepInEx를 함께 지웁니다.
+- 원본 v1.0.4~v1.0.5에 있던 **치트 메뉴(BepInEx, F1)는 넣지 않습니다.** 레거시 설치 기록(cheat.json)이 확인되면 2번 복구 시 전용 CardCultivationCheat.dll만 제거합니다. 파일별 소유 기록이 없는 BepInEx, dotnet, winhttp.dll, doorstop_config.ini, .doorstop_version은 보존합니다.
 - 게임 업데이트 대응 도구 `tools/update_chunks.py`를 추가했습니다.
 
 ## 설치 방법
 
 1. 게임을 종료합니다.
-2. 릴리스의 `CardCultivation_KoreanPatch_v2.4.1.0_beta-20261218.zip`을 받아 압축을 풀고 `CardCultivation_KoreanPatch.exe`를 실행한 뒤 **1번(설치)**을 고릅니다.
-   - 원본 v1.0.x를 설치했거나 스팀 업데이트로 한글이 풀린 상태여도 그대로 설치하면 됩니다. 업데이트된 파일은 새 원본으로 백업한 뒤 패치합니다.
+2. 릴리스의 `CardCultivation_KoreanPatch_v2.4.1.0_beta-20261220.zip`을 받아 압축을 풀고 `CardCultivation_KoreanPatch.exe`를 실행한 뒤 **1번(설치)**을 고릅니다.
+   - 원본 v1.0.x를 설치했거나 스팀 업데이트로 한글이 풀린 상태여도 그대로 설치하면 됩니다. 업데이트된 파일은 새 원본으로 백업한 뒤 패치합니다. 설치가 중간에 중단돼도 1번(설치)으로 다시 실행하면 남은 파일을 이어서 처리하고 스팀 업데이트로 바뀐 파일도 새 원본으로 다시 백업합니다.
+   - 중단 상태에서 2번(복구)을 바로 실행하면 아직 처리하지 못한 새 원본 파일이 해시 불일치로 감지되어 백업을 지우지 않고 보존합니다. 이때는 1번으로 다시 설치하거나 스팀 무결성 검사를 한 뒤 다시 설치하세요.
    - 기존에 자동 재적용을 설정했다면 새 `CardCultivation_KoreanPatch.exe`에서 **1번(설치) 후 3번(자동 재적용 설정)도 다시 선택하세요.** 1번만으로는 게임 폴더에 복사된 구버전 실행 파일이 교체되지 않습니다.
 3. 게임 실행 → **설정(Options) → Language → `한국어`**
 4. 제거는 같은 exe의 **2번(원본으로 복구)**입니다.
@@ -45,7 +55,7 @@ Steam 게임 **카패수선전(卡牌修仙传, Card Cultivation, App 2963600)**
 ## 진행 현황
 
 - 텍스트 15,559개 항목 중 빈 항목 32개를 제외한 15,527개 번역(중국어 원문 기준, 영어 참고)
-- 이미지 속 글자 약 1,600개 한글화(`tools/image_specs*.py`): 타이틀 로고, 메뉴·버튼, 본문 아이콘(품질·오행), 카드 배지(경지·품질), 이펙트 글자, 튜토리얼 카드·설명 이미지, 무공서 표지, 아이템·스킬·무기 아이콘
+- 이미지 속 글자 약 1,600개 한글화(`tools/image_specs*.py`): 타이틀 로고, 메뉴·버튼, 본문 아이콘(품질·오행), 카드 배지(경지·품질), 이펙트 글자, 튜토리얼 카드·설명 이미지, 무공서 표지, 아이템·스킬·무기 아이콘, `play06`, `QQgroup`, `Logos.dat/icon`(이미지 사양 총 1,682개)
   - 언어별 이미지는 간체 중국어 원본으로 만든 한국어 이미지를 네 언어 번들 모두에 넣습니다.
   - 미처리: 읽을 수 없는 장식 문양(부적 문양, 종 표면 무늬 등)
 
@@ -90,7 +100,7 @@ python install.py    # 게임 폴더에 설치 (최초 1회 원본 백업)
 python install.py restore   # 원본 복구
 ```
 
-릴리스 만들기: `cd tools && python release.py 2.4.1.0_beta-20261218` → `dist/CardCultivation_KoreanPatch_v2.4.1.0_beta-20261218.zip` (PyInstaller 필요: `pip install pyinstaller`, Windows에서 실행)
+릴리스 만들기: `cd tools && python release.py 2.4.1.0_beta-20261220` → `dist/CardCultivation_KoreanPatch_v2.4.1.0_beta-20261220.zip` (PyInstaller 필요: `pip install pyinstaller`, Windows에서 실행)
 
 ## 다음 게임 업데이트 대응 방법 (유지보수용)
 

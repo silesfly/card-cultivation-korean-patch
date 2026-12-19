@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -39,9 +40,11 @@ MAGIC = b"UnityFS\0"
 STATE_VER = 2
 
 # 원작자 v1.0.4~v1.0.5 의 치트 메뉴(BepInEx 6 + 플러그인)는 이 포크에서 배포하지 않는다.
-# 그 버전으로 치트를 설치한 PC에서 2번(복구)을 고르면 남은 치트 플러그인과 그때 깔린 BepInEx 를 지운다.
-LEGACY_BEPINEX_OWNED = ["BepInEx", "dotnet", "winhttp.dll", "doorstop_config.ini", ".doorstop_version"]
+# 그 버전으로 치트를 설치한 PC에서 2번(복구)을 고르면 우리 치트 플러그인만 지운다.
 LEGACY_CHEAT_DLL = "CardCultivationCheat.dll"
+# state.json/crash 임시파일과, 리소스 스트림 보조 백업은 file 등록 대상이 아닌 관리 파일.
+BACKUP_META_FILES = frozenset({"state.json", "state.tmp", "cheat.json"})
+BACKUP_AUX_BACKUPS = frozenset({"resources.assets.resS"})
 
 
 def payload_dir() -> Path:
@@ -234,21 +237,33 @@ class Patch:
 
 # ---------------------------------------------------------------- 설치 상태 (KoreanPatch_backup/state.json)
 # {"ver": 2, "buildid": 설치 때 스팀 빌드, "time": 마지막 기록 시각,
-#  "files": {rel: {"patched": 패치된 파일 sha, "orig": 백업 sha, "size", "mtime"}}}
+#  "started_buildid": 최초 설치 시작 때 스팀 빌드, "started_time": 최초 설치 시작 시각
+#  (중단 재시도 판정용, 설치 완료 시 정리),
+#  "files": {rel: {"patched": 확정 패치 sha, "pending_sha": 교체 예정 sha, "orig": 백업 sha, "size", "mtime"}}}
 # v1.0.x 는 {rel: 패치된 파일 sha} 만 있었다 (legacy).
-def load_state(bdir: Path) -> dict:
+def load_state(bdir: Path, *, required=False) -> dict:
     p = bdir / "state.json"
-    if not p.exists():
+    try:
+        p.stat()
+    except FileNotFoundError:
+        if required or (bdir.exists() and any(bdir.iterdir())):
+            raise ValueError("state.json 이 없습니다. 백업 폴더를 확인하세요.")
         return {"ver": STATE_VER, "buildid": None, "time": None, "files": {}}
     s = json.loads(p.read_text(encoding="utf-8"))
-    if s.get("ver") != STATE_VER:
+    if not isinstance(s, dict):
+        raise ValueError("잘못된 state.json 형식")
+    if "ver" not in s and all(isinstance(v, str) for v in s.values()):
         s = {"ver": STATE_VER, "buildid": None, "time": p.stat().st_mtime, "legacy": True,
              "files": {rel: {"patched": sha} for rel, sha in s.items()}}
+    if (s.get("ver") != STATE_VER or not isinstance(s.get("files"), dict)
+            or not all(isinstance(ent, dict) and "patched" in ent for ent in s["files"].values())):
+        raise ValueError("지원하지 않는 state.json 형식")
     return s
 
 
-def save_state(bdir: Path, state: dict):
-    state["time"] = time.time()
+def save_state(bdir: Path, state: dict, *, stamp: bool = True):
+    if stamp:
+        state["time"] = time.time()
     s = {k: v for k, v in state.items() if k != "legacy"}
     p = bdir / "state.json"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -267,9 +282,12 @@ def stale_backup(game: Path, state: dict) -> bool:
         return False
     rel = "StreamingAssets/LubanTables.dat"
     cur, bak, ga = game / "CardCultivation_Data" / rel, game / BACKUP / rel, game / "GameAssembly.dll"
-    if not (cur.exists() and bak.exists() and ga.exists()):
+    try:
+        age = ga.stat().st_mtime - bak.stat().st_mtime
+        cur.stat()
+    except FileNotFoundError:
         return False
-    return (ga.stat().st_mtime > bak.stat().st_mtime + 3600
+    return (age > 3600
             and sha256(cur) == state["files"].get(rel, {}).get("patched"))
 
 
@@ -285,23 +303,52 @@ def explain_stale():
 
 
 # ---------------------------------------------------------------- 설치 / 복구
+def checked_state(game: Path, *, required=False) -> dict | None:
+    try:
+        state = load_state(game / BACKUP, required=required)
+        if not stale_backup(game, state):
+            return state
+    except (OSError, ValueError) as e:
+        print("오류: 설치 상태 또는 레거시 백업 검사 실패:", e)
+        print("백업을 지우지 않고 보존했습니다:", game / BACKUP)
+        return None
+    explain_stale()
+    return None
+
+
 def install(game: Path, patch: Patch) -> bool:
     data_dir = game / "CardCultivation_Data"
     bdir = game / BACKUP
-    state = load_state(bdir)
-    if stale_backup(game, state):
-        explain_stale()
+    state = checked_state(game)
+    if state is None:
         return False
     buildid = steam_buildid(game)
     prev_build, prev_time = state.get("buildid"), state.get("time")
+    # 최초 설치가 중간에 중단될 때 buildid/time 은 아직 확정되지 않는다. 재시도 전에
+    # 스팀 업데이트가 일어나도 판정할 수 있도록 시작 시점 기준값을 따로 기록한다.
+    if (prev_build is None and prev_time is None and not state["files"]
+            and "started_buildid" not in state and "started_time" not in state):
+        state["started_buildid"] = buildid
+        state["started_time"] = time.time()
 
-    def updated(cur: Path) -> bool:
-        """현재 파일이 마지막 설치 뒤 스팀 업데이트로 새로 받은 것인지"""
+    def updated(cur: Path) -> bool | None:
+        """현재 파일이 마지막 설치 뒤 스팀 업데이트로 새로 받은 것인지 (판정 불가면 None)"""
         if prev_build and buildid:
             return prev_build != buildid
-        return prev_time is not None and cur.stat().st_mtime > prev_time + 1
+        if prev_time is not None:
+            return cur.stat().st_mtime > prev_time + 1
+        started_buildid = state.get("started_buildid")
+        if started_buildid and buildid:
+            return started_buildid != buildid
+        started_time = state.get("started_time")
+        if started_time is not None:
+            return cur.stat().st_mtime > started_time + 1
+        return None
 
-    state["buildid"] = buildid
+    # 전역 buildid 와 time 은 모든 파일 교체가 끝난 뒤에만 확정한다. 중간 저장에서
+    # 새 빌드나 시각으로 덮어쓰면 buildid 가 없는 레거시 기록의 중단 후 재시도 때
+    # 후속 파일이 "업데이트 안 됨"으로 오인되어 기존 백업으로 새 원본을
+    # 덮어쓸 수 있다.
     files = patch.manifest["files"]
     mismatch, renewed = [], []
     for i, (rel, info) in enumerate(files.items(), 1):
@@ -313,12 +360,37 @@ def install(game: Path, patch: Patch) -> bool:
             print("    (게임에 없는 파일 - 건너뜀)")
             continue
         cur_sha = sha256(cur)
-        bak_sha = (ent.get("orig") or sha256(bak)) if bak.exists() else None
-        if bak_sha and cur_sha in (ent.get("patched"), bak_sha):
-            pass  # 패치된 그대로이거나 원본 그대로 → 백업에서 다시 적용
-        elif bak_sha == info["sha256"] and not updated(cur):
-            pass  # 다른 방법으로 이미 패치된 파일 → 제작 기준 원본인 백업에서 다시 적용
+        try:
+            bak.stat()
+        except FileNotFoundError:
+            bak_sha = None
         else:
+            orig = ent.get("orig")
+            if orig:
+                bak_sha = orig
+            else:  # orig 가 없는 레거시 기록: 백업 해시를 직접 읽는다
+                try:
+                    bak_sha = sha256(bak)
+                except OSError as e:
+                    print("오류: 레거시 백업 읽기 실패:", rel, e)
+                    print("백업을 지우지 않고 보존했습니다:", bdir)
+                    return False
+        is_patch = cur_sha in (ent.get("patched"), ent.get("pending_sha"))
+        if is_patch and not bak_sha:
+            print("오류: 패치본에 대응하는 원본 백업이 없습니다:", rel)
+            return False
+        if bak_sha and (is_patch or cur_sha == bak_sha):
+            need_backup = False  # 패치된 그대로이거나 원본 그대로 → 백업에서 다시 적용
+        elif bak_sha == info["sha256"]:
+            was_updated = updated(cur)
+            if was_updated is None:
+                print("오류: 스팀 업데이트 여부를 판정할 기준값이 없어 교체를 중단합니다:", rel)
+                print("백업을 지우지 않고 보존했습니다:", bdir)
+                return False
+            need_backup = was_updated  # True 면 새 원본, False 면 다른 방법으로 이미 패치됨
+        else:
+            need_backup = True
+        if need_backup:
             # 첫 설치 또는 스팀 업데이트 후: 현재 파일이 (새) 원본
             if bak_sha:
                 renewed.append(rel)
@@ -329,6 +401,9 @@ def install(game: Path, patch: Patch) -> bool:
                 ress = data_dir / "resources.assets.resS"
                 if ress.exists():
                     shutil.copy2(ress, bdir / "resources.assets.resS")
+            # 백업 생성 직후 state.json 을 원자적으로 갱신해 등록 전 크래시 윈도우를 줄인다.
+            state["files"][rel] = {"patched": None, "orig": bak_sha}
+            save_state(bdir, state, stamp=False)
         if rel == "resources.assets":
             ress = data_dir / "resources.assets.resS"
             if ress.exists() and not (bdir / "resources.assets.resS").exists():
@@ -336,13 +411,28 @@ def install(game: Path, patch: Patch) -> bool:
         if bak_sha != info["sha256"]:
             mismatch.append(rel)
         out = patch.apply(rel, bak)
+        patched_sha = hashlib.sha256(out).hexdigest()
+        # 직전 교체 직후 중단됐다면 디스크에서 확인한 pending 값을 이번 확정값으로 승격한다.
+        state["files"][rel] = {"patched": cur_sha if is_patch else None,
+                               "pending_sha": patched_sha, "orig": bak_sha}
+        save_state(bdir, state, stamp=False)
         tmp = cur.with_suffix(cur.suffix + ".kptmp")
-        tmp.write_bytes(out)
-        os.replace(tmp, cur)
+        try:
+            tmp.write_bytes(out)
+            os.replace(tmp, cur)
+        except OSError as e:
+            print("오류: 패치 파일 교체 실패:", rel, e)
+            if cleanup_error := _remove_tmp(tmp):
+                print("오류: 임시 파일 정리 실패:", cleanup_error)
+            return False
         st = cur.stat()
-        state["files"][rel] = {"patched": sha256(cur), "orig": bak_sha,
+        state["files"][rel] = {"patched": patched_sha, "orig": bak_sha,
                                "size": st.st_size, "mtime": st.st_mtime_ns}
-        save_state(bdir, state)
+        save_state(bdir, state, stamp=False)
+    state["buildid"] = buildid
+    state.pop("started_buildid", None)
+    state.pop("started_time", None)
+    save_state(bdir, state)
     print()
     if renewed:
         print("게임 업데이트로 바뀐 파일을 새 원본으로 백업했습니다:")
@@ -360,51 +450,172 @@ def install(game: Path, patch: Patch) -> bool:
 
 
 # ---------------------------------------------------------------- 원작자 치트 메뉴 정리 (레거시)
+def checked_mode(p: Path):
+    st = p.lstat()
+    if (stat.S_ISLNK(st.st_mode)
+            or getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise OSError(f"링크 경로는 정리할 수 없습니다: {p}")
+    return st.st_mode
+
+
 def restore_cheat(game: Path):
-    """원작자 v1.0.4~v1.0.5 로 설치한 치트 메뉴를 지운다 (cheat.json 이 있을 때만)"""
-    cheat_p = game / BACKUP / "cheat.json"
-    if not cheat_p.exists():
+    """레거시 기록에는 공유 로더나 런타임의 파일별 소유 증거가 없다."""
+    try:
+        cheat = json.loads((game / BACKUP / "cheat.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
         return
-    cheat = json.loads(cheat_p.read_text(encoding="utf-8"))
-    dll = game / "BepInEx" / "plugins" / LEGACY_CHEAT_DLL
-    if dll.exists():
+    if not isinstance(cheat, dict) or not isinstance(cheat.get("bepinex"), bool):
+        raise ValueError("잘못된 cheat.json 형식")
+    print("※ 파일별 소유 기록이 없어 dotnet, 루트 로더 및 BepInEx 는 보존합니다.")
+    root = game / "BepInEx"
+    dll = root / "plugins" / LEGACY_CHEAT_DLL
+    try:
+        checked_mode(root)
+        checked_mode(dll.parent)
+        if not stat.S_ISREG(checked_mode(dll)):
+            raise OSError(f"일반 파일이 아닙니다: {dll}")
         dll.unlink()
-        print("제거:", dll.relative_to(game))
-    if cheat.get("bepinex"):
-        for name in LEGACY_BEPINEX_OWNED:
-            p = game / name
-            if p.is_dir():
-                shutil.rmtree(p, ignore_errors=True)
-            elif p.exists():
-                p.unlink()
-            else:
-                continue
-            print("제거:", name)
+    except FileNotFoundError:
+        return
+    print("제거:", dll.relative_to(game))
 
 
-def restore(game: Path):
+def unregistered_backup_files(bdir: Path, state: dict) -> list[str]:
+    """백업 폴더의 모든 실제 파일을 state.json 등록 목록과 대조해 미등록 파일을 찾는다."""
+    files = state.get("files", {})
+    known = set(files) | set(BACKUP_META_FILES)
+    if "resources.assets" in files:
+        known |= set(BACKUP_AUX_BACKUPS)
+
+    def fail(error):
+        raise error
+
+    checked_mode(bdir)
+    unknown = []
+    for parent, dirs, names in os.walk(bdir, onerror=fail):
+        base = Path(parent)
+        for name in dirs:
+            if not stat.S_ISDIR(checked_mode(base / name)):
+                raise OSError(f"백업 폴더 변경 감지: {base / name}")
+        for name in names:
+            p = base / name
+            rel = p.relative_to(bdir).as_posix()
+            if not stat.S_ISREG(checked_mode(p)) or rel not in known:
+                unknown.append(rel)
+    return sorted(unknown)
+
+
+def _remove_tmp(path: Path):
+    """임시 파일을 지우고, 정리 중 OSError 는 반환한다 (예외 전파 금지)."""
+    try:
+        path.unlink(missing_ok=True)
+    except OSError as e:
+        return e
+    return None
+
+
+def restore(game: Path) -> bool:
+    """패치를 원본으로 되돌린다. 파일 누락·SHA-256/복사 검증 실패가 하나라도 있으면
+    백업을 지우지 않고 False 를 돌려준다."""
     bdir = game / BACKUP
-    if not (bdir / "state.json").exists():
-        print("백업이 없습니다. (패치가 설치되지 않았습니다)")
-        return
-    state = load_state(bdir)
-    if stale_backup(game, state):
-        explain_stale()
-        return
-    restore_cheat(game)
+    state = checked_state(game, required=True)
+    if state is None:
+        return False
+    try:
+        unregistered = unregistered_backup_files(bdir, state)
+    except OSError as e:
+        print("오류: 백업 폴더 검사 실패:", e)
+        print(f"\n복구 실패 (1건). 백업을 지우지 않고 보존했습니다: {bdir}")
+        print("   -", e)
+        return False
+    if unregistered:
+        print("오류: state.json 에 등록되지 않은 백업 파일이 있어 복구를 중단합니다:")
+        for rel in unregistered[:20]:
+            print("   -", rel)
+        if len(unregistered) > 20:
+            print(f"   ... 외 {len(unregistered) - 20}개")
+        print(f"\n복구 실패 ({len(unregistered)}건). 백업을 지우지 않고 보존했습니다: {bdir}")
+        return False
+    errors = []
+    try:
+        restore_cheat(game)
+    except Exception as e:
+        errors.append(f"레거시 치트 정리 실패: {e}")
+        print("오류: 레거시 치트 정리 실패:", e)
     data_dir = game / "CardCultivation_Data"
     for rel, ent in state["files"].items():
         cur, bak = data_dir / rel, bdir / rel
-        if not bak.exists() or not cur.exists():
+        if not bak.exists():
+            errors.append(f"{rel}: 백업 파일 누락")
+            print("오류: 백업 파일 누락:", rel)
             continue
-        if sha256(cur) == ent.get("patched"):
-            shutil.copy2(bak, cur)
-            print("복구:", rel)
-        else:  # 스팀 업데이트로 이미 새 원본이 받아져 있음 → 옛 백업으로 덮지 않는다
-            print("건너뜀 (이미 원본):", rel)
-    shutil.rmtree(bdir, ignore_errors=True)
+        if not cur.exists():
+            errors.append(f"{rel}: 게임 파일 누락")
+            print("오류: 게임 파일 누락:", rel)
+            continue
+        try:
+            bak_sha = sha256(bak)
+        except OSError as e:
+            errors.append(f"{rel}: 백업 읽기 실패 ({e})")
+            print("오류: 백업 읽기 실패:", rel, e)
+            continue
+        expected_orig = ent.get("orig") or bak_sha
+        if bak_sha != expected_orig:
+            errors.append(f"{rel}: 백업 SHA-256 불일치")
+            print("오류: 백업 SHA-256 불일치:", rel)
+            continue
+        try:
+            cur_sha = sha256(cur)
+        except OSError as e:
+            errors.append(f"{rel}: 게임 파일 읽기 실패 ({e})")
+            print("오류: 게임 파일 읽기 실패:", rel, e)
+            continue
+        if cur_sha not in (ent.get("patched"), ent.get("pending_sha")):
+            if cur_sha == expected_orig:
+                print("건너뜀 (이미 원본):", rel)
+            else:
+                errors.append(f"{rel}: 현재 파일 SHA-256 불일치 (패치본/백업본과 다름)")
+                print("오류: 현재 파일 SHA-256 불일치:", rel)
+            continue
+        tmp = cur.with_name(cur.name + ".kprestore.tmp")
+        try:
+            shutil.copy2(bak, tmp)
+            if sha256(tmp) != expected_orig:
+                e = _remove_tmp(tmp)
+                if e is not None:
+                    errors.append(f"{rel}: 임시 파일 정리 실패 ({e})")
+                    print("오류: 임시 파일 정리 실패:", rel, e)
+                errors.append(f"{rel}: 복사 검증 실패")
+                print("오류: 복사 검증 실패:", rel)
+                continue
+            os.replace(tmp, cur)
+            if sha256(cur) != expected_orig:
+                errors.append(f"{rel}: 복구 후 SHA-256 검증 실패")
+                print("오류: 복구 후 SHA-256 검증 실패:", rel)
+                continue
+        except OSError as e:
+            errors.append(f"{rel}: 복구 실패 ({e})")
+            print("오류: 복구 실패:", rel, e)
+            ce = _remove_tmp(tmp)
+            if ce is not None:
+                errors.append(f"{rel}: 임시 파일 정리 실패 ({ce})")
+                print("오류: 임시 파일 정리 실패:", rel, ce)
+            continue
+        print("복구:", rel)
+    if errors:
+        print(f"\n복구 실패 ({len(errors)}건). 백업을 지우지 않고 보존했습니다: {bdir}")
+        for e in errors:
+            print("   -", e)
+        return False
+    try:
+        shutil.rmtree(bdir)
+    except OSError as e:
+        print("오류: 백업 정리 실패:", e)
+        print("백업 폴더 정리 중 오류가 발생해 일부만 남았을 수 있음(수동 확인 필요):", bdir)
+        return False
     print("\n원본으로 복구했습니다.")
     print("자동 패치(스팀 실행 옵션)를 설정했다면 실행 옵션도 지워 주세요.")
+    return True
 
 
 # ---------------------------------------------------------------- 자동 패치 (스팀 실행 옵션)
@@ -412,14 +623,16 @@ def patch_intact(game: Path, patch: Patch) -> bool:
     """설치한 패치가 그대로인지 (크기·수정 시각이 같으면 해시 생략)"""
     data_dir = game / "CardCultivation_Data"
     bdir = game / BACKUP
-    state = load_state(bdir)
+    state = checked_state(game, required=True)
+    if state is None:
+        return False
     dirty = False
     for rel in patch.manifest["files"]:
         cur = data_dir / rel
         if not cur.exists():
             continue
         ent = state["files"].get(rel)
-        if not ent:
+        if not ent or ent.get("pending_sha"):
             return False
         st = cur.stat()
         if (st.st_size, st.st_mtime_ns) == (ent.get("size"), ent.get("mtime")):
