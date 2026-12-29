@@ -7,7 +7,7 @@ Steam 게임 **카패수선전(卡牌修仙传, Card Cultivation, App 2963600)**
 > **기배포 `v2.4.1.0_beta-20261220` 대비 변경 사항**
 >
 > - 2026-12-29 업데이트 공지를 새로 번역했습니다.
-> - 새로 추가된 107개 항목(요왕 괴뢰 4종 × 내단 19종 설명 76개, 괴뢰 품질 수련 7개, 무기 스킬 설명 20개, 무기 스킬 이름 3개, 임시 신식 카드 1개)을 번역하고 원문이 바뀐 4개 항목을 반영했습니다.
+> - 새로 추가된 107개 항목(요왕 괴뢰 4종 × 내단 19종 설명 76개, 괴뢰 품질 수련 7개, 무기 스킬 설명 20개, 무기 스킬 이름 3개, 임시 신식 카드 1개)을 번역하고 원문이 바뀐 4개 항목을 반영했습니다. 해골 괴뢰 설명의 '신백' 표기를 통일하고, 도감 경지 필터 빈 목록 안내(`没有此境界的卡牌`) 등 UI 프리팹의 미번역 문구·누락된 언어 키도 보정했습니다.
 > - 2026-12-29 업데이트로 바뀐 이미지 15종(공법서 표지 9종, 아이템 2종, 무기 4종)은 새 원본을 반영했습니다. 기존 표지 한글화 사양은 그대로 동작하고, 새 그림 `hero_soul` 등에는 글자가 없어 이미지 사양 변경은 없습니다(총 1,682개 유지).
 
 [다운로드](https://github.com/silesfly/card-cultivation-korean-patch/releases/latest) · [업데이트 내역](https://github.com/silesfly/card-cultivation-korean-patch/releases/tag/v2.4.1.1_beta-20261229)
@@ -97,12 +97,12 @@ python install.py    # 게임 폴더에 설치 (최초 1회 원본 백업)
 python install.py restore   # 원본 복구
 ```
 
-릴리스 만들기: `cd tools && python release.py 2.4.1.0_beta-20261220` → `dist/CardCultivation_KoreanPatch_v2.4.1.0_beta-20261220.zip` (PyInstaller 필요: `pip install pyinstaller`, Windows에서 실행)
+릴리스 만들기: `cd tools && python release.py 2.4.1.1_beta-20261229` → `dist/CardCultivation_KoreanPatch_v2.4.1.1_beta-20261229.zip` (PyInstaller 필요: `pip install pyinstaller`, Windows에서 실행)
 
 ## 다음 게임 업데이트 대응 방법 (유지보수용)
 
 1. `backup/`을 지우고 `git show HEAD:source/textmapper.json > /tmp/old.json`으로 이전 원문을 보관한 뒤 `python extract.py`로 새 원문을 뽑습니다.
-2. `python update_chunks.py /tmp/old.json <단계>`로 새로 생기거나 원문이 바뀐 항목만 `work/<단계>/`에 청크로 만듭니다. **`<단계>`는 `translation/raw/`에 아직 없는 접두어여야 합니다**(현재 `p1`~`p4` 사용 중 → 다음은 `p5`). 이미 있는 접두어를 주면 도구가 멈춥니다.
+2. `python update_chunks.py /tmp/old.json <단계>`로 새로 생기거나 원문이 바뀐 항목만 `work/<단계>/`에 청크로 만듭니다. **`<단계>`는 `translation/raw/`에 아직 없는 접두어여야 합니다**(현재 `p1`~`p6` 사용 중 → 다음은 `p7`, 이름순으로 기존 파일보다 뒤에 정렬되어야 함). 이미 있거나 이름순으로 앞선 접두어를 주면 도구가 멈춥니다.
 3. 번역 결과를 `translation/raw/<단계>_NN.json`({키: 한국어})으로 저장하고 `python merge.py`로 검증합니다(`translation/problems.txt`).
 4. 새 이미지 속 글자는 `image_specs*.py`에 사양을 추가합니다.
 5. `python build.py` → `python install.py`로 확인한 뒤 `python release.py <버전>`으로 배포합니다.

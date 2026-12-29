@@ -16,7 +16,7 @@ import zipfile
 
 import build
 from common import KR_FONT, ROOT, TRANS_DIR, original
-from ui_fix import SPRITE_ASSET_FIXES
+from ui_fix import UI_FIX_BUNDLES
 
 DIST = ROOT / "dist"
 PAYLOAD = DIST / "payload"
@@ -57,7 +57,7 @@ def make_payload(version):
 
     files = sorted({"StreamingAssets/LubanTables.dat", "resources.assets",
                     *("StreamingAssets/" + b for b in build.FONT_BUNDLES),
-                    *("StreamingAssets/" + b for b in SPRITE_ASSET_FIXES), *images})
+                    *("StreamingAssets/" + b for b in UI_FIX_BUNDLES), *images})
     manifest = {
         "version": version,
         "files": {rel: {"sha256": sha256_file(original(rel))} for rel in files},

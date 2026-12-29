@@ -26,7 +26,7 @@ from PIL import Image
 
 from build_font import merge
 from luban import Reader, w_str, w_uint
-from ui_fix import SPRITE_ASSET_FIXES, fix_sprite_assets
+from ui_fix import UI_FIX_BUNDLES, apply_ui_fixes
 
 APP = "Card Cultivation 한글 패치"
 APPID = "2963600"
@@ -227,9 +227,9 @@ class Patch:
                     set_texture(o.read(), self.image(imgs[n]))
         if rel in self.manifest["fonts"]:
             self.fonts(env)
-        fixes = SPRITE_ASSET_FIXES.get(rel.removeprefix("StreamingAssets/"))
-        if fixes:
-            fix_sprite_assets(env, fixes)
+        bundle = rel.removeprefix("StreamingAssets/")
+        if bundle in UI_FIX_BUNDLES:
+            apply_ui_fixes(env, bundle)
         if is_bundle:
             return xor(env.file.save(packer="lz4"), key)
         return env.file.save()

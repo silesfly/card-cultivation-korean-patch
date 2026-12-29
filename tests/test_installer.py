@@ -584,6 +584,21 @@ class RestoreTests(unittest.TestCase):
         self.assertTrue((bdir / "state.json").exists())
         patch.apply.assert_not_called()
 
+    def test_patch_apply_invokes_apply_ui_fixes_for_ui_fix_bundles(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        src = Path(td.name) / "UIForms.dat"
+        src.write_bytes(b"UnityFS\0dummy")
+        p = installer.Patch.__new__(installer.Patch)
+        p.manifest = {"images": {}, "fonts": []}
+        fake_env = mock.Mock(objects=[], file=mock.Mock(save=mock.Mock(return_value=b"UnityFS\0saved")))
+        with mock.patch("installer.read_dat", return_value=(b"UnityFS\0dec", b"\x01\x02\x03\x04")), \
+                mock.patch("installer.UnityPy.load", return_value=fake_env), \
+                mock.patch("installer.apply_ui_fixes", return_value=1) as apply_fixes:
+            out = p.apply("StreamingAssets/UI/UIForms.dat", src)
+        apply_fixes.assert_called_once_with(fake_env, "UI/UIForms.dat")
+        self.assertEqual(len(out), len(b"UnityFS\0saved"))
+
 
 if __name__ == "__main__":
     unittest.main()
