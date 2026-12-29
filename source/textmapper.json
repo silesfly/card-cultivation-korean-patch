@@ -15771,6 +15771,13 @@
   "ru": "Духовное чувство — это ментальная сила культиватора: когда количество боевых единиц на одном поле боя превышает <color=#dfa320>значение духовного чувства</color>, добавление новых карт расходует дополнительную духовную энергию.<br>Функции карты духовного чувства:<align=center><br>Исследование локаций вместо главного героя<br>Разведка атрибутов других культиваторов"
  },
  {
+  "key": "CardDescSoul2",
+  "zh": "此神识卡是在副本中临时生成，无法带出秘境，但拥有和神识卡相同的功能；",
+  "zht": "此神識卡是在副本中臨時生成，無法帶出秘境，但擁有和神識卡相同的功能；",
+  "en": "This Spiritual Sense card is temporarily generated in the dungeon and cannot be taken out of the secret realm, but it has the same functions as a Spiritual Sense card;",
+  "ru": "Эта карта духовного чувства создаётся временно в подземелье и не может быть вынесена из тайного царства, но обладает теми же функциями, что и карта духовного чувства;"
+ },
+ {
   "key": "CardAllPowerDesc",
   "zh": "从练气到大乘的所有修为积淀",
   "zht": "從練氣到大乘的所有修為積澱",
@@ -16213,8 +16220,8 @@
  },
  {
   "key": "CardDescTag_8003",
-  "zh": "来自传说中的神域：玄霄的灵气。能将一个元婴期以下的法宝提升至下一品质。<br>使用后不会消失，而是进入3年的冷却期；",
-  "zht": "來自傳說中的神域：玄霄的靈氣。能將一個元嬰期以下的法寶提升至下一品質。<br>使用後不會消失，而是進入3年的冷卻期；",
+  "zh": "来自传说中的神域：玄霄的灵气。能将一个元婴期及以下的法宝提升至下一品质。<br>使用后不会消失，而是进入3年的冷却期；",
+  "zht": "來自傳說中的神域：玄霄的靈氣。能將一個元嬰期及以下的法寶提升至下一品質。<br>使用後不會消失，而是進入3年的冷卻期；",
   "en": "Aura from the legendary divine domain: Fantasy Firmaments. Can raise a magic artifact below Nascent Soul to the next quality.<br>Does not dissipate after use, but enters a 3-year cooldown;",
   "ru": "Духовная энергия из легендарной божественной области Сюаньсяо. Может повысить магический артефакт ниже стадии зародышевой души до следующего качества.<br>После использования не исчезает, а вступает в 3-летний период восстановления;"
  },
@@ -26542,6 +26549,538 @@
   "zht": "瀾音(文鰩魚)的麾下戰將，生於汪洋暗流之中，掠食為生，性兇好殺，一擊可裂百丈浪濤；",
   "en": "Lan Yin (Wenyao Fish)'s subordinate battle general — born in the undercurrents of the vast ocean, lives by predation, fierce and bloodthirsty by nature, a single strike can split hundred-zhang waves;",
   "ru": "Подчинённый боевой генерал Лань Инь (Рыбы Вэньяо) — рождён в подводных течениях безбрежного океана, живёт охотой, свиреп и кровожаден, одним ударом способен расколоть волны высотой в сто чжан;"
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndBeiHaiJuYao",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把北海巨妖的内丹嵌入傀儡体内，它现在拥有了北海巨妖的力量；<br>北海巨妖内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把北海巨妖的內丹嵌入傀儡體內，它現在擁有了北海巨妖的力量；<br>北海巨妖內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the North Sea Kraken into its body, and it now wields the Kraken's power;<br>The Kraken's core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Гигантского демона северного моря» в её тело — теперь она обладает его силой;<br>Ядро «Гигантского демона северного моря» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndFeiYi",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把肥遗的内丹嵌入傀儡体内，它现在拥有了肥遗的力量；<br>肥遗内丹和血木傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把肥遺的內丹嵌入傀儡體內，它現在擁有了肥遺的力量；<br>肥遺內丹和血木傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of Feiyi into its body, and it now wields Feiyi's power;<br>The Feiyi core and the bloodwood puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Фэйи» в её тело — теперь она обладает силой «Фэйи»;<br>Ядро «Фэйи» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndFenGuGu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把坟蛊鸪的内丹嵌入傀儡体内，它现在拥有了坟蛊鸪的力量；",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把墳蠱鴣的內丹嵌入傀儡體內，它現在擁有了墳蠱鴣的力量；",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Grave Venombird into its body, and it now wields the Venombird's power;",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Могильной куропатки-гу» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndGuiMianZhu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把鬼面蛛的内丹嵌入傀儡体内，它现在拥有了鬼面蛛的力量；",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把鬼面蛛的內丹嵌入傀儡體內，它現在擁有了鬼面蛛的力量；",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Demon Mask Spider into its body, and it now wields the Spider's power;",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Паука с демоническим лицом» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndHeiYanHu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把黑焰虎的内丹嵌入傀儡体内，它现在拥有了黑焰虎的力量；<br>但是黑焰虎内丹和血木傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把黑焰虎的內丹嵌入傀儡體內，它現在擁有了黑焰虎的力量；<br>但是黑焰虎內丹和血木傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Black Flame Tiger into its body, and it now wields the Tiger's power;<br>But the Tiger's core clashes with the bloodwood puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Тигра чёрного пламени» в её тело — теперь она обладает его силой;<br>Однако ядро «Тигра чёрного пламени» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndHuoDou",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把祸斗的内丹嵌入傀儡体内，它现在拥有了祸斗的力量；<br>但是祸斗内丹和血木傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把禍斗的內丹嵌入傀儡體內，它現在擁有了禍斗的力量；<br>但是禍斗內丹和血木傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Calamity Hound into its body, and it now wields the Hound's power;<br>But the Hound's core clashes with the bloodwood puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Гончей бедствия» в её тело — теперь она обладает её силой;<br>Однако ядро «Гончей бедствия» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndHuoYunQue",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把火云雀的内丹嵌入傀儡体内，它现在拥有了火云雀的力量；<br>但是火云雀内丹和血木傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把火雲雀的內丹嵌入傀儡體內，它現在擁有了火雲雀的力量；<br>但是火雲雀內丹和血木傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Fire Cloud Sparrow into its body, and it now wields the Sparrow's power;<br>But the Sparrow's core clashes with the bloodwood puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Птицы огненных облаков» в её тело — теперь она обладает её силой;<br>Однако ядро «Птицы огненных облаков» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndJinGu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把金蝉蛊的内丹嵌入傀儡体内，它现在拥有了金蝉蛊的力量；<br>金蝉蛊内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把金蟬蠱的內丹嵌入傀儡體內，它現在擁有了金蟬蠱的力量；<br>金蟬蠱內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Golden Cicada Gu into its body, and it now wields the Cicada's power;<br>The Cicada's core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Золотой цикады-гу» в её тело — теперь она обладает её силой;<br>Ядро «Золотой цикады-гу» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndJiuYouGuMei",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把九幽骨魅的内丹嵌入傀儡体内，它现在拥有了九幽骨魅的力量；",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把九幽骨魅的內丹嵌入傀儡體內，它現在擁有了九幽骨魅的力量；",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Nine Nether Bone Wraith into its body, and it now wields the Wraith's power;",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Костяного духа девяти преисподних» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndJuLingLieXiang",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把巨灵烈象的内丹嵌入傀儡体内，它现在拥有了巨灵烈象的力量；<br>但是巨灵烈象内丹和血木傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把巨靈烈象的內丹嵌入傀儡體內，它現在擁有了巨靈烈象的力量；<br>但是巨靈烈象內丹和血木傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Titan Elephant into its body, and it now wields the Elephant's power;<br>But the Elephant's core clashes with the bloodwood puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Гигантского духа яростного слона» в её тело — теперь она обладает его силой;<br>Однако ядро «Гигантского духа яростного слона» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndKuiNiu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把夔牛的内丹嵌入傀儡体内，它现在拥有了夔牛的力量；<br>夔牛内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把夔牛的內丹嵌入傀儡體內，它現在擁有了夔牛的力量；<br>夔牛內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of Kui Niu into its body, and it now wields Kui Niu's power;<br>The Kui Niu core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Куй-быка» в её тело — теперь она обладает его силой;<br>Ядро «Куй-быка» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndQingYiFuWang",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把青翼蝠王的内丹嵌入傀儡体内，它现在拥有了青翼蝠王的力量；",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把青翼蝠王的內丹嵌入傀儡體內，它現在擁有了青翼蝠王的力量；",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Green Winged Bat King into its body, and it now wields the Bat King's power;",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Короля летучих мышей с зелёными крыльями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndShiXiao",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把石魈的内丹嵌入傀儡体内，它现在拥有了石魈的力量；<br>但是石魈内丹和血木傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把石魈的內丹嵌入傀儡體內，它現在擁有了石魈的力量；<br>但是石魈內丹和血木傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Stone Ape into its body, and it now wields the Ape's power;<br>But the Stone Ape's core clashes with the bloodwood puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Каменного духа» в её тело — теперь она обладает его силой;<br>Однако ядро «Каменного духа» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndTieGuXiong",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把铁骨熊的内丹嵌入傀儡体内，它现在拥有了铁骨熊的力量；<br>但是铁骨熊内丹和血木傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把鐵骨熊的內丹嵌入傀儡體內，它現在擁有了鐵骨熊的力量；<br>但是鐵骨熊內丹和血木傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Iron Bone Bear into its body, and it now wields the Bear's power;<br>But the Bear's core clashes with the bloodwood puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Медведя со стальными костями» в её тело — теперь она обладает его силой;<br>Однако ядро «Медведя со стальными костями» и марионетка из кровавого дерева сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndWenYaoYu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把文鳐鱼的内丹嵌入傀儡体内，它现在拥有了文鳐鱼的力量；<br>文鳐鱼内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把文鰩魚的內丹嵌入傀儡體內，它現在擁有了文鰩魚的力量；<br>文鰩魚內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Wenyao Fish into its body, and it now wields the Fish's power;<br>The Wenyao core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Рыбы Вэнь-яо» в её тело — теперь она обладает её силой;<br>Ядро «Рыбы Вэнь-яо» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndXueRouLingZhi",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把血肉灵芝的内丹嵌入傀儡体内，它现在拥有了血肉灵芝的力量；<br>血肉灵芝内丹和血木傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把血肉靈芝的內丹嵌入傀儡體內，它現在擁有了血肉靈芝的力量；<br>血肉靈芝內丹和血木傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Flesh Lingzhi into its body, and it now wields the Lingzhi's power;<br>The Lingzhi's core and the bloodwood puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Ганодермы из плоти и крови» в её тело — теперь она обладает её силой;<br>Ядро «Ганодермы из плоти и крови» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndXueTengGuShu",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把血藤古树的内丹嵌入傀儡体内，它现在拥有了血藤古树的力量；<br>血藤古树内丹和血木傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把血藤古樹的內丹嵌入傀儡體內，它現在擁有了血藤古樹的力量；<br>血藤古樹內丹和血木傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Blood Tree into its body, and it now wields the Tree's power;<br>The Tree's core and the bloodwood puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Древнего древа кровавой лианы» в её тело — теперь она обладает его силой;<br>Ядро «Древнего древа кровавой лианы» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndYaoJian",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把妖剑的内丹嵌入傀儡体内，它现在拥有了妖剑的力量；<br>妖剑内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把妖劍的內丹嵌入傀儡體內，它現在擁有了妖劍的力量；<br>妖劍內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of the Demon Sword into its body, and it now wields the Sword's power;<br>The Sword's core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Демонического меча» в её тело — теперь она обладает его силой;<br>Ядро «Демонического меча» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BloodTreeAndZheng",
+  "zh": "从饮岁(血藤古树)身上分裂出来的傀儡，是一具嗜血的枯木。<br>我把狰的内丹嵌入傀儡体内，它现在拥有了狰的力量；<br>狰内丹和血木傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "從飲歲(血藤古樹)身上分裂出來的傀儡，是一具嗜血的枯木。<br>我把猙的內丹嵌入傀儡體內，它現在擁有了猙的力量；<br>猙內丹和血木傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet split off from Yin Sui (Blood Vine Ancient Tree) — a bloodthirsty withered husk.<br>I embedded an Core of Zheng into its body, and it now wields Zheng's power;<br>Zheng's core and the bloodwood puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, отделившаяся от Инь Суя (Древнее дерево кровавой лозы), — кровожадный высохший ствол.<br>Я вставил ядро «Чжэн» в её тело — теперь она обладает его силой;<br>Ядро «Чжэн» и марионетка из кровавого дерева связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndBeiHaiJuYao",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把北海巨妖的内丹嵌入傀儡体内，它现在拥有了北海巨妖的力量；<br>但是北海巨妖内丹和骨龙的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把北海巨妖的內丹嵌入傀儡體內，它現在擁有了北海巨妖的力量；<br>但是北海巨妖內丹和骨龍的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the North Sea Kraken into its body, and it now wields the Kraken's power;<br>But the Kraken's core clashes with the Bone Loong puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Гигантского демона северного моря» в её тело — теперь она обладает его силой;<br>Однако ядро «Гигантского демона северного моря» и марионетка костяного дракона сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndFeiYi",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把肥遗的内丹嵌入傀儡体内，它现在拥有了肥遗的力量；<br>但是肥遗内丹和骨龙的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把肥遺的內丹嵌入傀儡體內，它現在擁有了肥遺的力量；<br>但是肥遺內丹和骨龍的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of Feiyi into its body, and it now wields Feiyi's power;<br>But the Feiyi core clashes with the Bone Loong puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Фэйи» в её тело — теперь она обладает силой «Фэйи»;<br>Однако ядро «Фэйи» и марионетка костяного дракона сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndFenGuGu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把坟蛊鸪的内丹嵌入傀儡体内，它现在拥有了坟蛊鸪的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把墳蠱鴣的內丹嵌入傀儡體內，它現在擁有了墳蠱鴣的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Grave Venombird into its body, and it now wields the Venombird's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Могильной куропатки-гу» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndGuiMianZhu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把鬼面蛛的内丹嵌入傀儡体内，它现在拥有了鬼面蛛的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把鬼面蛛的內丹嵌入傀儡體內，它現在擁有了鬼面蛛的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Demon Mask Spider into its body, and it now wields the Spider's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Паука с демоническим лицом» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndHeiYanHu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把黑焰虎的内丹嵌入傀儡体内，它现在拥有了黑焰虎的力量；<br>黑焰虎内丹和骨龙的五行相生，让傀儡的属性小幅增长。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把黑焰虎的內丹嵌入傀儡體內，它現在擁有了黑焰虎的力量；<br>黑焰虎內丹和骨龍的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Black Flame Tiger into its body, and it now wields the Tiger's power;<br>The Tiger's core and the Bone Loong puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Тигра чёрного пламени» в её тело — теперь она обладает его силой;<br>Ядро «Тигра чёрного пламени» и марионетка костяного дракона связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndHuoDou",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把祸斗的内丹嵌入傀儡体内，它现在拥有了祸斗的力量；<br>祸斗内丹和骨龙的五行相生，让傀儡的属性小幅增长。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把禍斗的內丹嵌入傀儡體內，它現在擁有了禍斗的力量；<br>禍斗內丹和骨龍的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Calamity Hound into its body, and it now wields the Hound's power;<br>The Hound's core and the Bone Loong puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Гончей бедствия» в её тело — теперь она обладает её силой;<br>Ядро «Гончей бедствия» и марионетка костяного дракона связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndHuoYunQue",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把火云雀的内丹嵌入傀儡体内，它现在拥有了火云雀的力量；<br>火云雀内丹和骨龙的五行相生，让傀儡的属性小幅增长。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把火雲雀的內丹嵌入傀儡體內，它現在擁有了火雲雀的力量；<br>火雲雀內丹和骨龍的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Fire Cloud Sparrow into its body, and it now wields the Sparrow's power;<br>The Sparrow's core and the Bone Loong puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Птицы огненных облаков» в её тело — теперь она обладает её силой;<br>Ядро «Птицы огненных облаков» и марионетка костяного дракона связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndJinGu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把金蝉蛊的内丹嵌入傀儡体内，它现在拥有了金蝉蛊的力量；<br>金蝉蛊内丹和骨龙的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把金蟬蠱的內丹嵌入傀儡體內，它現在擁有了金蟬蠱的力量；<br>金蟬蠱內丹和骨龍的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Golden Cicada Gu into its body, and it now wields the Cicada's power;<br>The Cicada's core and the Bone Loong puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Золотой цикады-гу» в её тело — теперь она обладает её силой;<br>Ядро «Золотой цикады-гу» и марионетка костяного дракона связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndJiuYouGuMei",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把九幽骨魅的内丹嵌入傀儡体内，它现在拥有了九幽骨魅的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把九幽骨魅的內丹嵌入傀儡體內，它現在擁有了九幽骨魅的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Nine Nether Bone Wraith into its body, and it now wields the Wraith's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Костяного духа девяти преисподних» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndJuLingLieXiang",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把巨灵烈象的内丹嵌入傀儡体内，它现在拥有了巨灵烈象的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把巨靈烈象的內丹嵌入傀儡體內，它現在擁有了巨靈烈象的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Titan Elephant into its body, and it now wields the Elephant's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Гигантского духа яростного слона» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndKuiNiu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把夔牛的内丹嵌入傀儡体内，它现在拥有了夔牛的力量；<br>但是夔牛内丹和骨龙的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把夔牛的內丹嵌入傀儡體內，它現在擁有了夔牛的力量；<br>但是夔牛內丹和骨龍的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of Kui Niu into its body, and it now wields Kui Niu's power;<br>But the Kui Niu core clashes with the Bone Loong puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Куй-быка» в её тело — теперь она обладает его силой;<br>Однако ядро «Куй-быка» и марионетка костяного дракона сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndQingYiFuWang",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把青翼蝠王的内丹嵌入傀儡体内，它现在拥有了青翼蝠王的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把青翼蝠王的內丹嵌入傀儡體內，它現在擁有了青翼蝠王的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Green Winged Bat King into its body, and it now wields the Bat King's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Короля летучих мышей с зелёными крыльями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndShiXiao",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把石魈的内丹嵌入傀儡体内，它现在拥有了石魈的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把石魈的內丹嵌入傀儡體內，它現在擁有了石魈的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Stone Ape into its body, and it now wields the Ape's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Каменного духа» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndTieGuXiong",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把铁骨熊的内丹嵌入傀儡体内，它现在拥有了铁骨熊的力量；",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把鐵骨熊的內丹嵌入傀儡體內，它現在擁有了鐵骨熊的力量；",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Iron Bone Bear into its body, and it now wields the Bear's power;",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Медведя со стальными костями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndWenYaoYu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把文鳐鱼的内丹嵌入傀儡体内，它现在拥有了文鳐鱼的力量；<br>但是文鳐鱼内丹和骨龙的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把文鰩魚的內丹嵌入傀儡體內，它現在擁有了文鰩魚的力量；<br>但是文鰩魚內丹和骨龍的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Wenyao Fish into its body, and it now wields the Fish's power;<br>But the Wenyao core clashes with the Bone Loong puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Рыбы Вэнь-яо» в её тело — теперь она обладает её силой;<br>Однако ядро «Рыбы Вэнь-яо» и марионетка костяного дракона сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndXueRouLingZhi",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把血肉灵芝的内丹嵌入傀儡体内，它现在拥有了血肉灵芝的力量；<br>但是血肉灵芝内丹和骨龙的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把血肉靈芝的內丹嵌入傀儡體內，它現在擁有了血肉靈芝的力量；<br>但是血肉靈芝內丹和骨龍的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Flesh Lingzhi into its body, and it now wields the Lingzhi's power;<br>But the Lingzhi's core clashes with the Bone Loong puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Ганодермы из плоти и крови» в её тело — теперь она обладает её силой;<br>Однако ядро «Ганодермы из плоти и крови» и марионетка костяного дракона сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndXueTengGuShu",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把血藤古树的内丹嵌入傀儡体内，它现在拥有了血藤古树的力量；<br>但是血藤古树内丹和骨龙的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把血藤古樹的內丹嵌入傀儡體內，它現在擁有了血藤古樹的力量；<br>但是血藤古樹內丹和骨龍的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Blood Tree into its body, and it now wields the Tree's power;<br>But the Tree's core clashes with the Bone Loong puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Древнего древа кровавой лианы» в её тело — теперь она обладает его силой;<br>Однако ядро «Древнего древа кровавой лианы» и марионетка костяного дракона сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndYaoJian",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把妖剑的内丹嵌入傀儡体内，它现在拥有了妖剑的力量；<br>妖剑内丹和骨龙的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把妖劍的內丹嵌入傀儡體內，它現在擁有了妖劍的力量；<br>妖劍內丹和骨龍的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of the Demon Sword into its body, and it now wields the Sword's power;<br>The Sword's core and the Bone Loong puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Демонического меча» в её тело — теперь она обладает его силой;<br>Ядро «Демонического меча» и марионетка костяного дракона связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_BoneDragonAndZheng",
+  "zh": "把一副玉骨制作而成的傀儡。<br>我把狰的内丹嵌入傀儡体内，它现在拥有了狰的力量；<br>狰内丹和骨龙的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "把一副玉骨製作而成的傀儡。<br>我把猙的內丹嵌入傀儡體內，它現在擁有了猙的力量；<br>猙內丹和骨龍的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A puppet crafted from a set of jade bones.<br>I embedded an Core of Zheng into its body, and it now wields Zheng's power;<br>Zheng's core and the Bone Loong puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Марионетка, созданная из набора нефритовых костей.<br>Я вставил ядро «Чжэн» в её тело — теперь она обладает его силой;<br>Ядро «Чжэн» и марионетка костяного дракона связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndBeiHaiJuYao",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把北海巨妖的内丹嵌入傀儡体内，它现在拥有了北海巨妖的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把北海巨妖的內丹嵌入傀儡體內，它現在擁有了北海巨妖的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the North Sea Kraken into its body, and it now wields the Kraken's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Гигантского демона северного моря» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndFeiYi",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把肥遗的内丹嵌入傀儡体内，它现在拥有了肥遗的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把肥遺的內丹嵌入傀儡體內，它現在擁有了肥遺的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of Feiyi into its body, and it now wields Feiyi's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Фэйи» в её тело — теперь она обладает силой «Фэйи»;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndFenGuGu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把坟蛊鸪的内丹嵌入傀儡体内，它现在拥有了坟蛊鸪的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把墳蠱鴣的內丹嵌入傀儡體內，它現在擁有了墳蠱鴣的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Grave Venombird into its body, and it now wields the Venombird's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Могильной куропатки-гу» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndGuiMianZhu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把鬼面蛛的内丹嵌入傀儡体内，它现在拥有了鬼面蛛的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把鬼面蛛的內丹嵌入傀儡體內，它現在擁有了鬼面蛛的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Demon Mask Spider into its body, and it now wields the Spider's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Паука с демоническим лицом» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndHeiYanHu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把黑焰虎的内丹嵌入傀儡体内，它现在拥有了黑焰虎的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把黑焰虎的內丹嵌入傀儡體內，它現在擁有了黑焰虎的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Black Flame Tiger into its body, and it now wields the Tiger's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Тигра чёрного пламени» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndHuoDou",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把祸斗的内丹嵌入傀儡体内，它现在拥有了祸斗的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把禍斗的內丹嵌入傀儡體內，它現在擁有了禍斗的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Calamity Hound into its body, and it now wields the Hound's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Гончей бедствия» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndHuoYunQue",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把火云雀的内丹嵌入傀儡体内，它现在拥有了火云雀的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把火雲雀的內丹嵌入傀儡體內，它現在擁有了火雲雀的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Fire Cloud Sparrow into its body, and it now wields the Sparrow's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Птицы огненных облаков» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndJinGu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把金蝉蛊的内丹嵌入傀儡体内，它现在拥有了金蝉蛊的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把金蟬蠱的內丹嵌入傀儡體內，它現在擁有了金蟬蠱的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Golden Cicada Gu into its body, and it now wields the Cicada's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Золотой цикады-гу» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndJiuYouGuMei",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把九幽骨魅的内丹嵌入傀儡体内，它现在拥有了九幽骨魅的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把九幽骨魅的內丹嵌入傀儡體內，它現在擁有了九幽骨魅的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Nine Nether Bone Wraith into its body, and it now wields the Wraith's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Костяного духа девяти преисподних» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndJuLingLieXiang",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把巨灵烈象的内丹嵌入傀儡体内，它现在拥有了巨灵烈象的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把巨靈烈象的內丹嵌入傀儡體內，它現在擁有了巨靈烈象的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Titan Elephant into its body, and it now wields the Elephant's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Гигантского духа яростного слона» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndKuiNiu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把夔牛的内丹嵌入傀儡体内，它现在拥有了夔牛的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把夔牛的內丹嵌入傀儡體內，它現在擁有了夔牛的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of Kui Niu into its body, and it now wields Kui Niu's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Куй-быка» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndQingYiFuWang",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把青翼蝠王的内丹嵌入傀儡体内，它现在拥有了青翼蝠王的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把青翼蝠王的內丹嵌入傀儡體內，它現在擁有了青翼蝠王的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Green Winged Bat King into its body, and it now wields the Bat King's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Короля летучих мышей с зелёными крыльями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndShiXiao",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把石魈的内丹嵌入傀儡体内，它现在拥有了石魈的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把石魈的內丹嵌入傀儡體內，它現在擁有了石魈的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Stone Ape into its body, and it now wields the Ape's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Каменного духа» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndTieGuXiong",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把铁骨熊的内丹嵌入傀儡体内，它现在拥有了铁骨熊的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把鐵骨熊的內丹嵌入傀儡體內，它現在擁有了鐵骨熊的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Iron Bone Bear into its body, and it now wields the Bear's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Медведя со стальными костями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndWenYaoYu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把文鳐鱼的内丹嵌入傀儡体内，它现在拥有了文鳐鱼的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把文鰩魚的內丹嵌入傀儡體內，它現在擁有了文鰩魚的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Wenyao Fish into its body, and it now wields the Fish's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Рыбы Вэнь-яо» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndXueRouLingZhi",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把血肉灵芝的内丹嵌入傀儡体内，它现在拥有了血肉灵芝的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把血肉靈芝的內丹嵌入傀儡體內，它現在擁有了血肉靈芝的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Flesh Lingzhi into its body, and it now wields the Lingzhi's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Ганодермы из плоти и крови» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndXueTengGuShu",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把血藤古树的内丹嵌入傀儡体内，它现在拥有了血藤古树的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把血藤古樹的內丹嵌入傀儡體內，它現在擁有了血藤古樹的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Blood Tree into its body, and it now wields the Tree's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Древнего древа кровавой лианы» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndYaoJian",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把妖剑的内丹嵌入傀儡体内，它现在拥有了妖剑的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把妖劍的內丹嵌入傀儡體內，它現在擁有了妖劍的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of the Demon Sword into its body, and it now wields the Sword's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Демонического меча» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_DeadBodyAndZheng",
+  "zh": "把不知名的骸骨加入神魄而形成具有一定意识的傀儡。<br>我把狰的内丹嵌入傀儡体内，它现在拥有了狰的力量；",
+  "zht": "把不知名的骸骨加入神魄而形成具有一定意識的傀儡。<br>我把猙的內丹嵌入傀儡體內，它現在擁有了猙的力量；",
+  "en": "A puppet formed by adding a divine soul to unknown bones, gaining partial consciousness.<br>I embedded an Core of Zheng into its body, and it now wields Zheng's power;",
+  "ru": "Марионетка, созданная из неизвестного скелета с добавлением звериного духа, обладающая определённым сознанием.<br>Я вставил ядро «Чжэн» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndBeiHaiJuYao",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把北海巨妖的内丹嵌入傀儡体内，它现在拥有了北海巨妖的力量；<br>但是北海巨妖内丹和熔岩傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把北海巨妖的內丹嵌入傀儡體內，它現在擁有了北海巨妖的力量；<br>但是北海巨妖內丹和熔岩傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the North Sea Kraken into its body, and it now wields the Kraken's power;<br>But the Kraken's core clashes with the lava puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Гигантского демона северного моря» в её тело — теперь она обладает его силой;<br>Однако ядро «Гигантского демона северного моря» и лавовая марионетка сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndFeiYi",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把肥遗的内丹嵌入傀儡体内，它现在拥有了肥遗的力量；<br>肥遗内丹和熔岩傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把肥遺的內丹嵌入傀儡體內，它現在擁有了肥遺的力量；<br>肥遺內丹和熔岩傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of Feiyi into its body, and it now wields Feiyi's power;<br>The Feiyi core and the lava puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Фэйи» в её тело — теперь она обладает силой «Фэйи»;<br>Ядро «Фэйи» и лавовая марионетка связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndFenGuGu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把坟蛊鸪的内丹嵌入傀儡体内，它现在拥有了坟蛊鸪的力量；",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把墳蠱鴣的內丹嵌入傀儡體內，它現在擁有了墳蠱鴣的力量；",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Grave Venombird into its body, and it now wields the Venombird's power;",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Могильной куропатки-гу» в её тело — теперь она обладает её силой;"
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndGuiMianZhu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把鬼面蛛的内丹嵌入傀儡体内，它现在拥有了鬼面蛛的力量；",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把鬼面蛛的內丹嵌入傀儡體內，它現在擁有了鬼面蛛的力量；",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Demon Mask Spider into its body, and it now wields the Spider's power;",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Паука с демоническим лицом» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndHeiYanHu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把黑焰虎的内丹嵌入傀儡体内，它现在拥有了黑焰虎的力量；<br>黑焰虎内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把黑焰虎的內丹嵌入傀儡體內，它現在擁有了黑焰虎的力量；<br>黑焰虎內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Black Flame Tiger into its body, and it now wields the Tiger's power;<br>The Tiger's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Тигра чёрного пламени» в её тело — теперь она обладает его силой;<br>Ядро «Тигра чёрного пламени» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndHuoDou",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把祸斗的内丹嵌入傀儡体内，它现在拥有了祸斗的力量；<br>祸斗内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把禍斗的內丹嵌入傀儡體內，它現在擁有了禍斗的力量；<br>禍斗內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Calamity Hound into its body, and it now wields the Hound's power;<br>The Hound's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Гончей бедствия» в её тело — теперь она обладает её силой;<br>Ядро «Гончей бедствия» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndHuoYunQue",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把火云雀的内丹嵌入傀儡体内，它现在拥有了火云雀的力量；<br>火云雀内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把火雲雀的內丹嵌入傀儡體內，它現在擁有了火雲雀的力量；<br>火雲雀內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Fire Cloud Sparrow into its body, and it now wields the Sparrow's power;<br>The Sparrow's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Птицы огненных облаков» в её тело — теперь она обладает её силой;<br>Ядро «Птицы огненных облаков» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndJinGu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把金蝉蛊的内丹嵌入傀儡体内，它现在拥有了金蝉蛊的力量；<br>但是金蝉蛊内丹和熔岩傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把金蟬蠱的內丹嵌入傀儡體內，它現在擁有了金蟬蠱的力量；<br>但是金蟬蠱內丹和熔岩傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Golden Cicada Gu into its body, and it now wields the Cicada's power;<br>But the Cicada's core clashes with the lava puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Золотой цикады-гу» в её тело — теперь она обладает её силой;<br>Однако ядро «Золотой цикады-гу» и лавовая марионетка сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndJiuYouGuMei",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把九幽骨魅的内丹嵌入傀儡体内，它现在拥有了九幽骨魅的力量；",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把九幽骨魅的內丹嵌入傀儡體內，它現在擁有了九幽骨魅的力量；",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Nine Nether Bone Wraith into its body, and it now wields the Wraith's power;",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Костяного духа девяти преисподних» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndJuLingLieXiang",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把巨灵烈象的内丹嵌入傀儡体内，它现在拥有了巨灵烈象的力量；<br>巨灵烈象内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把巨靈烈象的內丹嵌入傀儡體內，它現在擁有了巨靈烈象的力量；<br>巨靈烈象內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Titan Elephant into its body, and it now wields the Elephant's power;<br>The Elephant's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Гигантского духа яростного слона» в её тело — теперь она обладает его силой;<br>Ядро «Гигантского духа яростного слона» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndKuiNiu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把夔牛的内丹嵌入傀儡体内，它现在拥有了夔牛的力量；<br>但是夔牛内丹和熔岩傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把夔牛的內丹嵌入傀儡體內，它現在擁有了夔牛的力量；<br>但是夔牛內丹和熔岩傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of Kui Niu into its body, and it now wields Kui Niu's power;<br>But the Kui Niu core clashes with the lava puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Куй-быка» в её тело — теперь она обладает его силой;<br>Однако ядро «Куй-быка» и лавовая марионетка сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndQingYiFuWang",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把青翼蝠王的内丹嵌入傀儡体内，它现在拥有了青翼蝠王的力量；",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把青翼蝠王的內丹嵌入傀儡體內，它現在擁有了青翼蝠王的力量；",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Green Winged Bat King into its body, and it now wields the Bat King's power;",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Короля летучих мышей с зелёными крыльями» в её тело — теперь она обладает его силой;"
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndShiXiao",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把石魈的内丹嵌入傀儡体内，它现在拥有了石魈的力量；<br>石魈内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把石魈的內丹嵌入傀儡體內，它現在擁有了石魈的力量；<br>石魈內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Stone Ape into its body, and it now wields the Ape's power;<br>The Ape's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Каменного духа» в её тело — теперь она обладает его силой;<br>Ядро «Каменного духа» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndTieGuXiong",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把铁骨熊的内丹嵌入傀儡体内，它现在拥有了铁骨熊的力量；<br>铁骨熊内丹和熔岩傀儡的五行相生，让内丹的技能效果小幅提升。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把鐵骨熊的內丹嵌入傀儡體內，它現在擁有了鐵骨熊的力量；<br>鐵骨熊內丹和熔岩傀儡的五行相生，讓內丹的技能效果小幅提升。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Iron Bone Bear into its body, and it now wields the Bear's power;<br>The Bear's core and the lava puppet resonate through the Five Elements, slightly enhancing the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Медведя со стальными костями» в её тело — теперь она обладает его силой;<br>Ядро «Медведя со стальными костями» и лавовая марионетка связаны порождающим циклом пяти стихий — сила навыка ядра немного возросла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndWenYaoYu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把文鳐鱼的内丹嵌入傀儡体内，它现在拥有了文鳐鱼的力量；<br>但是文鳐鱼内丹和熔岩傀儡的五行相克，导致傀儡的属性大幅下降。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把文鰩魚的內丹嵌入傀儡體內，它現在擁有了文鰩魚的力量；<br>但是文鰩魚內丹和熔岩傀儡的五行相剋，導致傀儡的屬性大幅下降。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Wenyao Fish into its body, and it now wields the Fish's power;<br>But the Wenyao core clashes with the lava puppet in the Five Elements, sharply reducing the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Рыбы Вэнь-яо» в её тело — теперь она обладает её силой;<br>Однако ядро «Рыбы Вэнь-яо» и лавовая марионетка сталкиваются в цикле пяти стихий — характеристики марионетки сильно упали."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndXueRouLingZhi",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把血肉灵芝的内丹嵌入傀儡体内，它现在拥有了血肉灵芝的力量；<br>血肉灵芝内丹和熔岩傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把血肉靈芝的內丹嵌入傀儡體內，它現在擁有了血肉靈芝的力量；<br>血肉靈芝內丹和熔岩傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Flesh Lingzhi into its body, and it now wields the Lingzhi's power;<br>The Lingzhi's core and the lava puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Ганодермы из плоти и крови» в её тело — теперь она обладает её силой;<br>Ядро «Ганодермы из плоти и крови» и лавовая марионетка связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndXueTengGuShu",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把血藤古树的内丹嵌入傀儡体内，它现在拥有了血藤古树的力量；<br>血藤古树内丹和熔岩傀儡的五行相生，让傀儡的属性小幅增长。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把血藤古樹的內丹嵌入傀儡體內，它現在擁有了血藤古樹的力量；<br>血藤古樹內丹和熔岩傀儡的五行相生，讓傀儡的屬性小幅增長。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Blood Tree into its body, and it now wields the Tree's power;<br>The Tree's core and the lava puppet resonate through the Five Elements, slightly raising the puppet's attributes.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Древнего древа кровавой лианы» в её тело — теперь она обладает его силой;<br>Ядро «Древнего древа кровавой лианы» и лавовая марионетка связаны порождающим циклом пяти стихий — характеристики марионетки немного выросли."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndYaoJian",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把妖剑的内丹嵌入傀儡体内，它现在拥有了妖剑的力量；<br>但是妖剑内丹和熔岩傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把妖劍的內丹嵌入傀儡體內，它現在擁有了妖劍的力量；<br>但是妖劍內丹和熔岩傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of the Demon Sword into its body, and it now wields the Sword's power;<br>But the Sword's core clashes with the lava puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Демонического меча» в её тело — теперь она обладает его силой;<br>Однако ядро «Демонического меча» и лавовая марионетка сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
+ },
+ {
+  "key": "CardDescPuppet_FireRockAndZheng",
+  "zh": "在地火深洞孕育而成的战斗傀儡，通体玄黑岩甲覆身，灼热逼人。<br>我把狰的内丹嵌入傀儡体内，它现在拥有了狰的力量；<br>但是狰内丹和熔岩傀儡的五行相克，导致内丹的技能效果略微削弱。",
+  "zht": "在地火深洞孕育而成的戰鬥傀儡，通體玄黑岩甲覆身，灼熱逼人。<br>我把猙的內丹嵌入傀儡體內，它現在擁有了猙的力量；<br>但是猙內丹和熔岩傀儡的五行相剋，導致內丹的技能效果略微削弱。",
+  "en": "A battle puppet gestated within the Deep Fire Cavern, its entire body sheathed in dark black rock armor, radiating searing heat.<br>I embedded an Core of Zheng into its body, and it now wields Zheng's power;<br>But Zheng's core clashes with the lava puppet in the Five Elements, slightly weakening the core's skill effect.",
+  "ru": "Боевой марионетка, рождённый в Глубокой огненной пещере, всё его тело покрыто доспехом из тёмно-чёрной породы, исходит иссушающий жар.<br>Я вставил ядро «Чжэн» в её тело — теперь она обладает его силой;<br>Однако ядро «Чжэн» и лавовая марионетка сталкиваются в цикле пяти стихий — сила навыка ядра слегка ослабла."
  },
  {
   "key": "CardDescSummon_Flower",
@@ -37653,6 +38192,13 @@
   "ru": "Ловкость"
  },
  {
+  "key": "WeaponSkill_111636",
+  "zh": "敏捷",
+  "zht": "敏捷",
+  "en": "Agility",
+  "ru": "Ловкость"
+ },
+ {
   "key": "WeaponSkill_111701",
   "zh": "蛇毒",
   "zht": "蛇毒",
@@ -37678,6 +38224,13 @@
   "zh": "横扫贰",
   "zht": "橫掃貳",
   "en": "Sweeping Strike II",
+  "ru": "Размашистый удар II"
+ },
+ {
+  "key": "WeaponSkill_111735",
+  "zh": "横扫贰",
+  "zht": "橫掃貳",
+  "en": "Sweep II",
   "ru": "Размашистый удар II"
  },
  {
@@ -37742,6 +38295,13 @@
   "zht": "燃火之軀",
   "en": "Body of Burning Flame",
   "ru": "Тело объятого пламенем"
+ },
+ {
+  "key": "WeaponSkill_111935",
+  "zh": "燃火之躯",
+  "zht": "燃火之軀",
+  "en": "Blazing Form",
+  "ru": "Тело горящего огня"
  },
  {
   "key": "WeaponSkill_112001",
@@ -39387,6 +39947,13 @@
   "zht": "(鎖定技)：攻擊附帶吸血效果；",
   "en": "(Locked Skill): Attacks have a Life Steal effect;",
   "ru": "(Заблокированный навык): Атаки обладают эффектом Кражи жизни;"
+ },
+ {
+  "key": "WeaponSkillDesc_302",
+  "zh": "(锁定技):此卡牌拥有血属性，卡牌的<sprite=7>比同级别卡稍低，但攻击附带吸血效果(由于卡牌为群体攻击，所以吸血效果为原来的35%)；",
+  "zht": "(鎖定技)：此卡牌擁有血屬性，卡牌的<sprite=7>比同級別卡稍低，但攻擊附帶吸血效果(由於卡牌為群體攻擊，所以吸血效果為原來的35%)；",
+  "en": "(Locked Skill): This card possesses the Blood attribute. Its <sprite=7> is slightly lower than same-level cards, but its attacks carry a Life Steal effect (since the card attacks in an area, the Life Steal is 35% of the original);",
+  "ru": "(Заблокированный навык): Эта карта обладает атрибутом Крови. Её <sprite=7> немного ниже, чем у карт того же уровня, но атаки наделены эффектом вампиризма (поскольку карта атакует по площади, эффект вампиризма составляет 35% от исходного);"
  },
  {
   "key": "WeaponSkillDesc_310",
@@ -43365,6 +43932,27 @@
   "ru": "(Пассивно)После получения ближней атаки контратакует с силой 50%"
  },
  {
+  "key": "WeaponSkillDesc_110232",
+  "zh": "(被动)受到近战攻击后，以35%攻击力反击攻击者",
+  "zht": "(被動)受到近戰攻擊後，以35%攻擊力反擊攻擊者",
+  "en": "(Passive) After taking melee damage, counterattacks the attacker with 35% ATK",
+  "ru": "(Пассивно)После получения ближней атаки контратакует с силой 35%"
+ },
+ {
+  "key": "WeaponSkillDesc_110234",
+  "zh": "(被动)受到近战攻击后，以35%攻击力反击攻击者",
+  "zht": "(被動)受到近戰攻擊後，以35%攻擊力反擊攻擊者",
+  "en": "(Passive) After taking melee damage, counterattacks the attacker with 35% ATK",
+  "ru": "(Пассивно)После получения ближней атаки контратакует с силой 35%"
+ },
+ {
+  "key": "WeaponSkillDesc_110236",
+  "zh": "(被动)受到近战攻击后，以35%攻击力反击攻击者",
+  "zht": "(被動)受到近戰攻擊後，以35%攻擊力反擊攻擊者",
+  "en": "(Passive) After taking melee damage, counterattacks the attacker with 35% ATK",
+  "ru": "(Пассивно)После получения ближней атаки контратакует с силой 35%"
+ },
+ {
   "key": "WeaponSkillDesc_110301",
   "zh": "(被动)回合开始时，场上每有一张<sprite=2>或<sprite=1>卡牌，古树的<sprite=6> + {0}；每有一张<sprite=3>卡牌，古树的<sprite=6> - {0}",
   "zht": "(被動)回合開始時，場上每有一張<sprite=2>或<sprite=1>卡牌，古樹的<sprite=6> + {0}；每有一張<sprite=3>卡牌，古樹的<sprite=6> - {0}",
@@ -43440,6 +44028,13 @@
   "zht": "(被動)此卡牌的第一次攻擊還會使目標身旁卡牌混亂1回合；",
   "en": "(Passive) This card's first attack also Confuses the cards next to the target for 1 turn;",
   "ru": "(Пассивно) Первая атака этой карты также накладывает Замешательство на карты рядом с целью на 1 ход;"
+ },
+ {
+  "key": "WeaponSkillDesc_110435",
+  "zh": "前3回合的落雷还会导致随机2名敌人的<sprite=6> - {0}",
+  "zht": "前3回合的落雷還會導致隨機2名敵人的<sprite=6> - {0}",
+  "en": "The lightning strikes of the first 3 turns also reduce the <sprite=6> of 2 random enemies by {0}",
+  "ru": "Удары молний в первые 3 хода также снижают <sprite=6> у 2 случайных врагов на {0}"
  },
  {
   "key": "WeaponSkillDesc_110501",
@@ -43526,6 +44121,13 @@
   "ru": "(Пассивно) Эта карта получает на {0} меньше урона <sprite=3>, но на {1} больше урона от карт <sprite=1>;"
  },
  {
+  "key": "WeaponSkillDesc_110533",
+  "zh": "(被动)此卡牌每次行动，会攻击2次；",
+  "zht": "(被動)此卡牌每次行動，會攻擊2次；",
+  "en": "(Passive) This card attacks twice each time it acts;",
+  "ru": "(Пассивно) Эта карта при каждом действии атакует 2 раза;"
+ },
+ {
   "key": "WeaponSkillDesc_110601",
   "zh": "(被动)进入战斗后，会获得大量护甲；回合结束时，获得{0}护甲；受到近战攻击时，会反弹伤害",
   "zht": "(被動)進入戰鬥後，會獲得大量護甲；回合結束時，獲得{0}護甲；受到近戰攻擊時，會反彈傷害",
@@ -43545,6 +44147,20 @@
   "zht": "前10個回合結束時，獲得{0}<sprite=18>；",
   "en": "At the end of each of the first 10 turns, gains {0}<sprite=18>;",
   "ru": "В конце каждого из первых 10 ходов получает {0}<sprite=18>;"
+ },
+ {
+  "key": "WeaponSkillDesc_110633",
+  "zh": "(被动)进入战斗后，会获得{0}<sprite=18>；受到近战攻击时，会反弹25%伤害",
+  "zht": "(被動)進入戰鬥後，會獲得{0}<sprite=18>；受到近戰攻擊時，會反彈25%傷害",
+  "en": "(Passive) On entering battle, gains {0}<sprite=18>; when hit by a melee attack, reflects 25% of the damage",
+  "ru": "(Пассивно) Вступив в бой, получает {0}<sprite=18>; при получении ближней атаки отражает 25% урона"
+ },
+ {
+  "key": "WeaponSkillDesc_110635",
+  "zh": "(被动)进入战斗后，会获得{0}<sprite=18>；受到近战攻击时，会反弹35%伤害",
+  "zht": "(被動)進入戰鬥後，會獲得{0}<sprite=18>；受到近戰攻擊時，會反彈35%傷害",
+  "en": "(Passive) On entering battle, gains {0}<sprite=18>; when hit by a melee attack, reflects 35% of the damage",
+  "ru": "(Пассивно) Вступив в бой, получает {0}<sprite=18>; при получении ближней атаки отражает 35% урона"
  },
  {
   "key": "WeaponSkillDesc_110701",
@@ -43603,6 +44219,20 @@
   "ru": "(Пассивно) Когда союзная карта побеждена, обладатель получает <color=#dfa320>насмешку</color> и <color=#dfa320>снижение урона</color> на 1 ход"
  },
  {
+  "key": "WeaponSkillDesc_111031",
+  "zh": "(被动)进入战斗后，等待1回合才会进行攻击。",
+  "zht": "(被動)進入戰鬥後，等待1回合才會進行攻擊。",
+  "en": "(Passive) After entering combat, this card will wait 1 turn before attacking.",
+  "ru": "(Пассивная способность) После вступления в бой эта карта будет ждать 1 ход, прежде чем атаковать."
+ },
+ {
+  "key": "WeaponSkillDesc_111032",
+  "zh": "(被动)进入战斗后，等待3回合才会进行攻击。",
+  "zht": "(被動)進入戰鬥後，等待3回合才會進行攻擊。",
+  "en": "(Passive) After entering combat, this card will wait 3 turns before attacking.",
+  "ru": "(Пассивная способность) После вступления в бой эта карта будет ждать 3 хода, прежде чем атаковать."
+ },
+ {
   "key": "WeaponSkillDesc_111101",
   "zh": "(被动)每回合开始时，召唤2张小血肉灵芝卡",
   "zht": "(被動)每回合開始時，召喚2張小血肉靈芝卡",
@@ -43615,6 +44245,20 @@
   "zht": "(被動)回合結束時，場上每有一張<sprite=2>卡片，<sprite=7> + {0}",
   "en": "(Passive) At the end of the turn, for each <sprite=2> card on the field, <sprite=7> + {0}",
   "ru": "(Пассивно) В конце хода за каждую карту <sprite=2> на поле, <sprite=7> + {0}"
+ },
+ {
+  "key": "WeaponSkillDesc_111131",
+  "zh": "(被动)前5个回合开始时，召唤1张小血肉灵芝卡",
+  "zht": "(被動)前5個回合開始時，召喚1張小血肉靈芝卡",
+  "en": "(Passive) At the start of the first 5 turns, summons 1 Small Flesh Lingzhi card",
+  "ru": "(Пассивно) В начале первых 5 ходов призывает 1 карту малого гриба плоти и крови"
+ },
+ {
+  "key": "WeaponSkillDesc_111133",
+  "zh": "(被动)前5个回合开始时，召唤1张小血肉灵芝卡",
+  "zht": "(被動)前5個回合開始時，召喚1張小血肉靈芝卡",
+  "en": "(Passive) At the start of the first 5 turns, summons 1 Small Flesh Lingzhi card",
+  "ru": "(Пассивно) В начале первых 5 ходов призывает 1 карту малого гриба плоти и крови"
  },
  {
   "key": "WeaponSkillDesc_111201",
@@ -43678,6 +44322,20 @@
   "zht": "(被動)兵器(刀/劍/雙刀/暗器/槍/錘/)無法對黑焰虎造成傷害，但受到樂器傷害翻倍",
   "en": "(Passive) Magic Artifact(Sword/Blade/Dual Blades/Hidden Weapon/Spear/Hammer) cannot deal damage to Black Flame Tiger, but damage taken from Instruments is doubled.",
   "ru": "(Пассивный) магический артефакт (меч / клинок / парные клинки) не наносит урон Черному огненному тигру, но удваивает урон, получаемый от инструментов."
+ },
+ {
+  "key": "WeaponSkillDesc_111333",
+  "zh": "(被动)兵器(刀/剑/双刀/暗器/枪/锤)造成伤害减少{0},但受到乐器伤害增加{0}",
+  "zht": "(被動)兵器(刀/劍/雙刀/暗器/槍/錘)造成傷害減少{0},但受到樂器傷害增加{0}",
+  "en": "(Passive) Magic Artifact (Blade/Sword/Dual Blades/Hidden Weapon/Spear/Hammer) deals {0} less damage, but takes {0} more damage from Instruments",
+  "ru": "(Пассивно) магический артефакт (клинок/меч/парные клинки/скрытое оружие/копьё/молот) наносит на {0} меньше урона, но получает на {0} больше урона от инструментов"
+ },
+ {
+  "key": "WeaponSkillDesc_111335",
+  "zh": "(被动)兵器(刀/剑/双刀/暗器/枪/锤)造成伤害减少{0},但受到乐器伤害增加{0}",
+  "zht": "(被動)兵器(刀/劍/雙刀/暗器/槍/錘)造成傷害減少{0},但受到樂器傷害增加{0}",
+  "en": "(Passive) Magic Artifact (Blade/Sword/Dual Blades/Hidden Weapon/Spear/Hammer) deals {0} less damage, but takes {0} more damage from Instruments",
+  "ru": "(Пассивно) магический артефакт (клинок/меч/парные клинки/скрытое оружие/копьё/молот) наносит на {0} меньше урона, но получает на {0} больше урона от инструментов"
  },
  {
   "key": "WeaponSkillDesc_111401",
@@ -43758,10 +44416,24 @@
  },
  {
   "key": "WeaponSkillDesc_111633",
-  "zh": "如果攻击的目标有负面状态，则会再攻击一次；(每回合最多触发3次)",
-  "zht": "如果攻擊的目標有負面狀態，則會再攻擊一次；(每回合最多觸發3次)",
-  "en": "If the target has a negative status, attacks once more; (up to 3 times per turn)",
-  "ru": "Если у цели есть негативный статус, атакует ещё раз; (не более 3 раз за ход)"
+  "zh": "如果攻击的目标有负面状态，则会再攻击一次；(每回合最多触发2次)",
+  "zht": "如果攻擊的目標有負面狀態，則會再攻擊一次；(每回合最多觸發2次)",
+  "en": "If the target has a negative status, attacks once more; (up to 2 times per turn)",
+  "ru": "Если у цели есть негативный статус, атакует ещё раз; (не более 2 раз за ход)"
+ },
+ {
+  "key": "WeaponSkillDesc_111635",
+  "zh": "(被动)每回合开始前，<color=#dfa320>封印</color>随机敌人(持续1回合)；",
+  "zht": "(被動)每回合開始前，<color=#dfa320>封印</color>隨機敵人(持續1回合)；",
+  "en": "(Passive) Before each turn begins, <color=#dfa320>Seals</color> a random enemy (lasts 1 turn);",
+  "ru": "(Пассивно) Перед началом каждого хода <color=#dfa320>запечатывает</color> случайного врага (на 1 ход);"
+ },
+ {
+  "key": "WeaponSkillDesc_111636",
+  "zh": "如果攻击的目标有负面状态，则会再攻击一次；(每回合最多触发1次)",
+  "zht": "如果攻擊的目標有負面狀態，則會再攻擊一次；(每回合最多觸發1次)",
+  "en": "If the target has a negative status, attacks once more; (up to 1 time per turn)",
+  "ru": "Если у цели есть негативный статус, атакует ещё раз; (не более 1 раза за ход)"
  },
  {
   "key": "WeaponSkillDesc_111701",
@@ -43797,6 +44469,13 @@
   "zht": "(被動)攻擊的目標如果有負面狀態，則傷害結果<sprite=19> + {0}",
   "en": "(Passive) If the target has a negative status, damage dealt <sprite=19> + {0}",
   "ru": "(Пассивно) Если у цели атаки есть негативный статус, наносимый урон <sprite=19> + {0}"
+ },
+ {
+  "key": "WeaponSkillDesc_111735",
+  "zh": "(被动)攻击的目标如果有负面状态，则伤害结果<sprite=19> + {0}",
+  "zht": "(被動)攻擊的目標如果有負面狀態，則傷害結果<sprite=19> + {0}",
+  "en": "(Passive) If the attacked target has a Negative Status, the damage result <sprite=19> + {0}",
+  "ru": "(Пассивный) Если атакуемая цель имеет негативный статус, результат урона <sprite=19> + {0}"
  },
  {
   "key": "WeaponSkillDesc_111801",
@@ -43841,6 +44520,13 @@
   "ru": "В начале каждого хода наделяет случайного врага Провокацией (1 ход) и {0} Уязвимостью"
  },
  {
+  "key": "WeaponSkillDesc_111833",
+  "zh": "(被动)攻击后，造成的伤害的20%将恢复到自身血量",
+  "zht": "(被動)攻擊後，造成的傷害的20%將恢復到自身血量",
+  "en": "(Passive) After attacking, restore 20% of the damage dealt as Health to this unit",
+  "ru": "(Пассивно)После атаки 20% нанесённого урона восстанавливается как здоровье"
+ },
+ {
   "key": "WeaponSkillDesc_111901",
   "zh": "每回合开始时，会随灼烧全部敌人使其获得<color=#dfa320>易伤</color>;且召唤火球随机攻击两名敌人，造成大量{0}伤害<sprite=18>",
   "zht": "每回合開始時，會隨灼燒全部敵人使其獲得<color=#dfa320>易傷</color>；且召喚火球隨機攻擊兩名敵人，造成大量{0}傷害<sprite=18>",
@@ -43874,6 +44560,20 @@
   "zht": "(被動)對<sprite=0>,<sprite=2>和<sprite=26>的卡牌造成2.5倍傷害；但受到<sprite=1>卡牌的傷害增加75%",
   "en": "(Passive) Deals 2.5x damage to <sprite=0>, <sprite=2> and <sprite=26> cards; but takes 75% more damage from <sprite=1> cards",
   "ru": "(Пассивно) Наносит 2,5× урона картам <sprite=0>, <sprite=2> и <sprite=26>; но получает на 75% больше урона от карт <sprite=1>"
+ },
+ {
+  "key": "WeaponSkillDesc_111933",
+  "zh": "每回合开始时，会灼烧全部敌人使其获得<color=#dfa320>易伤</color>;且召唤火球随机攻击两名敌人，造成大量{0}伤害<sprite=18>",
+  "zht": "每回合開始時，會灼燒全部敵人使其獲得<color=#dfa320>易傷</color>；且召喚火球隨機攻擊兩名敵人，造成大量{0}傷害<sprite=18>",
+  "en": "At the start of each turn, it scorches all enemies, inflicting <color=#dfa320>Vulnerability</color> on them; it also summons fireballs to strike two random enemies, dealing heavy {0} damage <sprite=18>",
+  "ru": "В начале каждого хода оно выжигает всех врагов, накладывая на них <color=#dfa320>Уязвимость</color>; также призывает огненные шары, которые бьют по двум случайным врагам, нанося большой урон {0} <sprite=18>"
+ },
+ {
+  "key": "WeaponSkillDesc_111934",
+  "zh": "每回合开始时，会灼烧全部敌人使其获得<color=#dfa320>易伤</color>;且召唤火球随机攻击两名敌人，造成大量{0}伤害<sprite=18>",
+  "zht": "每回合開始時，會灼燒全部敵人使其獲得<color=#dfa320>易傷</color>；且召喚火球隨機攻擊兩名敵人，造成大量{0}傷害<sprite=18>",
+  "en": "At the start of each turn, it scorches all enemies, inflicting <color=#dfa320>Vulnerability</color> on them; it also summons fireballs to strike two random enemies, dealing heavy {0} damage <sprite=18>",
+  "ru": "В начале каждого хода оно выжигает всех врагов, накладывая на них <color=#dfa320>Уязвимость</color>; также призывает огненные шары, которые бьют по двум случайным врагам, нанося большой урон {0} <sprite=18>"
  },
  {
   "key": "WeaponSkillDesc_112001",
@@ -60060,6 +60760,55 @@
   "ru": "<line-indent=20%>Чтобы создать марионетку высочайшего уровня(<sprite=25>), моих собственных сил недостаточно.<br>Мне всё ещё нужен один набор <color=#C35700>стадии Золотого ядра или выше</color>Внутреннее ядро древа кровавой лозы."
  },
  {
+  "key": "CultivateMain_DragonPuppetQuaUpToBlueLv4",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<sprite=4>材料(<sprite=15>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<sprite=4>材料(<sprite=15>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <sprite=4> material (above <sprite=15>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию <sprite=4>(<sprite=15> или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToBlueLv7",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<color=#C35700>筑基期以上</color><sprite=4>材料(<sprite=15>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<color=#C35700>築基期以上</color><sprite=4>材料(<sprite=15>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <color=#C35700>Foundation Establishment or above</color> <sprite=4> material (above <sprite=15>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию<color=#C35700>материала стадии создания основы или выше</color><sprite=4>(<sprite=15>или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToGreenLv4",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<sprite=4>材料(<sprite=14>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<sprite=4>材料(<sprite=14>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <sprite=4> material (above <sprite=14>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию <sprite=4>(<sprite=14> или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToGreenLv7",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<color=#C35700>筑基期以上</color><sprite=4>材料(<sprite=14>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<color=#C35700>築基期以上</color><sprite=4>材料(<sprite=14>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <color=#C35700>Foundation Establishment or above</color> <sprite=4> material (above <sprite=14>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию<color=#C35700>материала стадии создания основы или выше</color><sprite=4>(<sprite=14>или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToPurpleLv4",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<sprite=4>材料(<sprite=16>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<sprite=4>材料(<sprite=16>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <sprite=4> material (above <sprite=16>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию <sprite=4>(<sprite=16> или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToPurpleLv7",
+  "zh": "<line-indent=20%>傀儡的制作还是稍显粗糙，放入一份<color=#C35700>筑基期以上</color><sprite=4>材料(<sprite=16>以上)可以提升傀儡的品质",
+  "zht": "<line-indent=20%>傀儡的製作還是稍顯粗糙，放入一份<color=#C35700>築基期以上</color><sprite=4>材料(<sprite=16>以上)可以提升傀儡的品質",
+  "en": "<line-indent=20%>The crafting of the puppet is still a bit rough; placing one <color=#C35700>Foundation Establishment or above</color> <sprite=4> material (above <sprite=16>) can improve the puppet's quality.",
+  "ru": "<line-indent=20%>Марионетка всё ещё немного грубовата, поместите одну порцию<color=#C35700>материала стадии создания основы или выше</color><sprite=4>(<sprite=16>или выше), чтобы повысить качество марионетки"
+ },
+ {
+  "key": "CultivateMain_DragonPuppetQuaUpToRedLv7",
+  "zh": "<line-indent=20%>想要把傀儡制作成最顶尖的水准(<sprite=25>),仅靠我自己的能力还不够。<br>我还需要<color=#C35700>筑基期以上</color><sprite=25><sprite=4>材料",
+  "zht": "<line-indent=20%>想要把傀儡製作成最頂尖的水準(<sprite=25>)，僅靠我自己的能力還不夠。<br>我還需要<color=#C35700>築基期以上</color><sprite=25><sprite=4>材料",
+  "en": "<line-indent=20%>To craft the puppet to the top tier (<sprite=25>), my own ability is not enough.<br>I still need two pieces of <color=#C35700>Foundation Establishment or above</color> <sprite=25><sprite=4> material",
+  "ru": "<line-indent=20%>Чтобы поднять марионетку до высочайшего уровня (<sprite=25>), одних моих способностей недостаточно.<br>Мне также нужны <color=#C35700>материалы стадии становления основы и выше</color> <sprite=25><sprite=4>."
+ },
+ {
   "key": "CultivateDesc_UesQiToHerb",
   "zh": "<line-indent=20%>加入灵气以催熟种植的灵草。<br>本次产量为<color=#B01000>3至5株</color>灵草。",
   "zht": "<line-indent=20%>加入靈氣以催熟種植的靈草。<br>本次產量為<color=#B01000>3至5株</color>靈草。",
@@ -70295,10 +71044,10 @@
  },
  {
   "key": "WorkDesc_Body4206",
-  "zh": "<line-indent=20%>修炼此天赋后，我的身体强度获得大幅提高：<br><sprite=6>永久 + 15；<sprite=7>永久 + 80；<br>但专注锻体，导致我使用法宝，灵兽和傀儡的基础<sprite=5>消耗都增加 2点；",
-  "zht": "<line-indent=20%>修煉此天賦後，我的身體強度獲得大幅提高：<br><sprite=6>永久 + 15；<sprite=7>永久 + 80；<br>但專註鍛體，導致我使用法寶，靈獸和傀儡的基礎<sprite=5>消耗都增加 2點；",
-  "en": "<line-indent=20%>After cultivating this talent, my physical strength is greatly increased:<br><sprite=6> permanently +15; <sprite=7> permanently +80;<br>But focusing on body refining increases the base <sprite=5> cost of using artifacts, spirit beasts and puppets by 2 points;",
-  "ru": "<line-indent=20%>После культивации этого таланта прочность тела значительно возрастает:<br><sprite=6> навсегда +15; <sprite=7> навсегда +80;<br>Но сосредоточение на закалке тела увеличивает базовое потребление <sprite=5> для артефактов, зверей и марионеток на 2 ед.;"
+  "zh": "<line-indent=20%>修炼此天赋后，我的身体强度获得大幅提高：<br><sprite=6>永久 + 15；<sprite=7>永久 + 80；<br>但专注锻体，导致我使用法宝，灵兽和傀儡的基础<sprite=5>消耗都增加1点；",
+  "zht": "<line-indent=20%>修煉此天賦後，我的身體強度獲得大幅提高：<br><sprite=6>永久 + 15；<sprite=7>永久 + 80；<br>但專註鍛體，導致我使用法寶，靈獸和傀儡的基礎<sprite=5>消耗都增加1點；",
+  "en": "<line-indent=20%>After cultivating this talent, my physical strength is greatly increased:<br><sprite=6> permanently +15; <sprite=7> permanently +80;<br>But focusing on body refining increases the base <sprite=5> cost of using artifacts, spirit beasts and puppets by 1 points;",
+  "ru": "<line-indent=20%>После культивации этого таланта прочность тела значительно возрастает:<br><sprite=6> навсегда +15; <sprite=7> навсегда +80;<br>Но сосредоточение на закалке тела увеличивает базовое потребление <sprite=5> для артефактов, зверей и марионеток на 1 ед.;"
  },
  {
   "key": "WorkDesc_Body4207",
@@ -108907,9 +109656,9 @@
  },
  {
   "key": "budingneirong_CNS",
-  "zh": "</line-indent>新内容</align><br>1. 把从发售以来更新的所有美术资源都进行了一次精修，质量差的图片重新制作；(因更新了鬼市和因果之地的图片资源，秘境里的位置可能有变化，重进就能解决；)<br><br><br><br></line-indent>Bug修复</align><br>1. 修复了归流剑经(二)在玄剑阁宗门修炼没有获得对应天赋的问题；<br>2. 修复了鬼市里不出现澜音的元婴的问题；<br>3. 修复了青翼蝠王和坟蛊鸪(结丹期以上)描述为单体攻击的错误；<br>4. 修复了金缕的专属法宝炼制成本命技后无法恢复的问题；",
-  "zht": "</line-indent>新内容</align><br>1. 把從發售以來更新的所有美術資源都進行了一次精修，質量差的圖片重新製作；（因更新了鬼市和因果之地的圖片資源，秘境裡的位置可能有變化，重進就能解決；<br><br><br><br></line-indent>Bug修复</align><br>1.修復了歸流劍經（二）在玄劍閣宗門修煉沒有獲得對應天賦的問題；<br>2. 修復了鬼市裡不出現瀾音的元婴的問題；<br>3. 修復了青翼蝠王和墳蠱鴣（結丹期以上）描述為單體攻擊的錯誤；<br>4. 修復了金縷的專屬法寶煉製成本命技後無法恢復的問題；",
-  "en": "</line-indent>New Content</align><br>1. All art assets added since launch have received a full polish pass, with low-quality images remade. (Because the image assets for the Ghost Market and the Land of Karma were updated, location positions inside secret realms may have shifted — re-entering will resolve it.<br><br><br><br></line-indent>Bug Fixes</align><br>1. Fixed an issue where cultivating the Returning Flow Sword Scripture (II) at Xuanjian Pavilion did not grant the corresponding talent.<br>2. Fixed an issue where Lanyin's Nascent Soul did not appear at the Ghost Market.<br>3. Fixed an incorrect description of the Azure-Wing Bat King and Fengugu (Core Formation stage and above) as single-target attackers.<br>4. Fixed an issue where Jinlü's exclusive Magic Artifact could not be restored after being refined into a natal skill.",
-  "ru": "</line-indent>Новый контент</align><br>1. Все художественные ресурсы, добавленные с момента релиза, прошли полную доработку; изображения низкого качества были переработаны. (Из-за обновления графических ресурсов Призрачного Рынка и Земли Кармы расположение объектов в тайных мирах могло измениться — достаточно зайти заново.<br><br><br><br></line-indent>Исправления ошибок</align><br>1.Исправлена проблема, при которой изучение «Канона Меча Возвратного Потока (II)» в Павильоне Сюаньцзянь не давало соответствующего таланта.<br>2. Исправлена проблема, при которой Зарождающаяся Душа Ланьинь не появлялась на Призрачном Рынке.<br>3. Исправлено ошибочное описание Короля Летучих Мышей с Лазурными Крыльями и Фэнгугу (этап Формирования Ядра и выше) как атакующих одну цель.<br>4. Исправлена проблема, при которой эксклюзивный магический артефакт Цзиньлюй нельзя было восстановить после переработки в истинный навык."
+  "zh": "</line-indent>新内容</align><br>1. 当把灵石卡/声望卡收纳进背包时，会自动合并成一张；<br>2. 当主角进入秘境后，可以点击卡牌下方的按钮生成一张临时神识卡，可用于探索敌人和中立角色；(桌面的神识卡将无法和主角堆叠，也无需再带入秘境)<br>3. 新增骸骨傀儡，骨龙，熔岩傀儡，血木傀儡的妖王傀儡相关内容；<br><br><br><br></line-indent>Bug修复</align><br>1. 修复了散修：云娘的交易有时候会出错的问题；<br>2. 修修复了法宝：无争的技能目标选择错误的问题；<br>3. 修复了一些文字和图片问题；",
+  "zht": "</line-indent>新內容</align><br>1. 當把靈石卡/聲望卡收納進背包時，會自動合併成一張；<br>2. 當主角進入秘境後，可以點擊卡牌下方的按鈕生成一張臨時神識卡，可用於探索敵人和中立角色；(桌面的神識卡將無法和主角堆疊，也無需再帶入秘境)<br>3. 新增骸骨傀儡，骨龍，熔岩傀儡，血木傀儡的妖王傀儡相關內容；<br><br><br><br></line-indent>Bug修復</align><br>1. 修復了散修：雲娘的交易有時候會出錯的問題；<br>2. 修復了法寶：無爭的技能目標選擇錯誤的問題；<br>3. 修復了一些文字和圖片問題；",
+  "en": "</line-indent>New Content</align><br>1. When Spirit Stone Cards / Reputation Cards are stored in the Backpack, they automatically merge into one;<br>2. After the protagonist enters a secret realm, you can click the button below the card to generate a temporary Spiritual Sense Card, which can be used to explore enemies and neutral characters; (Spiritual Sense Cards on the desktop can no longer stack with the protagonist, and no longer need to be brought into secret realms)<br>3. Added Demon King Puppet content related to Skeleton Puppets, Bone Loongs, Lava Puppets, and Blood Wood Puppets;<br><br><br><br></line-indent>Bug Fixes</align><br>1. Fixed an issue where the trades of the loose cultivator Yun Niang would sometimes go wrong;<br>2. Fixed the incorrect skill target selection of the magic artifact Non-Strife;<br>3. Fixed some text and image issues;",
+  "ru": "</line-indent>Новый контент</align><br>1. При помещении карт духовного камня / карт репутации в инвентарь они автоматически объединяются в одну;<br>2. После входа главного героя в подземелье можно нажать кнопку под картой, чтобы создать временную карту духовного чувства — её можно использовать для разведки врагов и нейтральных персонажей; (карты духовного чувства на столе больше не складываются с главным героем, и их больше не нужно брать с собой в подземелье)<br>3. Добавлен контент о марионетках демонических королей: скелет-марионетка, костяной дракон, лавовая марионетка, марионетка из кровавого дерева;<br><br><br><br></line-indent>Исправления ошибок</align><br>1. Исправлена проблема, из-за которой торговля у свободного культиватора Юнь Нян иногда могла давать сбой;<br>2. Исправлена проблема с неверным выбором цели навыка у артефакта «Безмятежность»;<br>3. Исправлены некоторые проблемы с текстом и изображениями;"
  }
 ]
