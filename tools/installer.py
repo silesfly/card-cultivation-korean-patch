@@ -382,19 +382,16 @@ def install(game: Path, patch: Patch) -> bool:
         except FileNotFoundError:
             bak_sha = None
         else:
-            orig = ent.get("orig")
-            if orig:
-                bak_sha = orig
-            else:  # orig 가 없는 레거시 기록: 백업 해시를 직접 읽는다
-                try:
-                    bak_sha = sha256(bak)
-                except OSError as e:
-                    print("오류: 레거시 백업 읽기 실패:", rel, e)
-                    print("백업을 지우지 않고 보존했습니다:", bdir)
-                    return False
+            try:
+                bak_sha = sha256(bak)
+            except OSError as e:
+                print("오류: 백업 읽기 실패:", rel, e)
+                print("백업을 지우지 않고 보존했습니다:", bdir)
+                return False
         bak_known_original = bak_sha is not None and (
             bak_sha == info["sha256"] or bak_sha == known_originals.get(rel))
-        pristine = ent.get("pristine") is True or bak_known_original
+        record_matches = bak_sha is not None and ent.get("orig") == bak_sha
+        pristine = bak_known_original or (record_matches and ent.get("pristine") is True)
         is_patch = cur_sha in (ent.get("patched"), ent.get("pending_sha"))
         if is_patch and not bak_sha:
             print("오류: 패치본에 대응하는 원본 백업이 없습니다:", rel)

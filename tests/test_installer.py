@@ -873,6 +873,64 @@ class RestoreTests(unittest.TestCase):
                 self.assertEqual((bdir / REL).read_bytes(), new_orig)
                 self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
 
+    def test_stale_state_after_backup_update_preserves_actual_backup(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        old_orig = b"release-original-o"
+        user_a = b"user-modified-a"
+        new_orig = b"new-release-original-b"
+        _write(cur, old_orig)
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"old-build"\n}\n')
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(old_orig).hexdigest()}
+        }})
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.install(game, patch))
+        self.assertIs(installer.load_state(bdir)["files"][REL].get("pristine"), True)
+        # 빌드가 바뀐 뒤 게임 파일이 수정본 A가 되어 재설치 중 백업만 A로 갱신되고
+        # 상태 저장이 실패한 상황: 기록에는 옛 원본 O와 pristine=true가 남는다.
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"new-build"\n}\n')
+        _write(cur, user_a)
+        real_save = installer.save_state
+        failed = []
+
+        def fail_after_backup_update(bdir_arg, state_arg, **kwargs):
+            bak = bdir_arg / REL
+            if not failed and bak.exists() and bak.read_bytes() == user_a:
+                failed.append(1)
+                raise OSError("state save interrupted")
+            return real_save(bdir_arg, state_arg, **kwargs)
+
+        with mock.patch("installer.save_state", fail_after_backup_update):
+            with self.assertRaisesRegex(OSError, "state save interrupted"):
+                installer.install(game, patch)
+        self.assertEqual(failed, [1])
+        self.assertEqual((bdir / REL).read_bytes(), user_a)
+        stale = installer.load_state(bdir)["files"][REL]
+        self.assertEqual(stale["orig"], hashlib.sha256(old_orig).hexdigest())
+        self.assertIs(stale.get("pristine"), True)
+        # 게임 파일이 새 원본 B로 교체된 뒤 재설치: 실제 백업 A를 보관해야 한다.
+        _write(cur, new_orig)
+        patch.manifest = {"files": {
+            REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}
+        }}
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        kept = cur.with_name(cur.name + ".kpreserved")
+        self.assertTrue(kept.exists(), out.getvalue())
+        self.assertEqual(kept.read_bytes(), user_a)
+        self.assertEqual((bdir / REL).read_bytes(), new_orig)
+        self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+        self.assertIn("순정본임을 확인할 수 없어", out.getvalue())
+
     def test_preserve_beside_game_uses_next_number_when_name_taken(self):
         td = tempfile.TemporaryDirectory()
         self.addCleanup(td.cleanup)
