@@ -510,6 +510,7 @@ class RestoreTests(unittest.TestCase):
             with mock.patch("installer.os.replace", fail_b_replace):
                 self.assertFalse(installer.install(game, patch), buf.getvalue())
         self.assertIn("패치 파일 교체 실패", buf.getvalue())
+        self.assertIn("다시 실행하면 남은 파일을 이어서 처리합니다", buf.getvalue())
         mid = installer.load_state(bdir)
         self.assertIsNone(mid["buildid"])
         self.assertIsNone(mid["time"])
@@ -596,8 +597,42 @@ class RestoreTests(unittest.TestCase):
                 mock.patch("installer.UnityPy.load", return_value=fake_env), \
                 mock.patch("installer.apply_ui_fixes", return_value=1) as apply_fixes:
             out = p.apply("StreamingAssets/UI/UIForms.dat", src)
-        apply_fixes.assert_called_once_with(fake_env, "UI/UIForms.dat")
+        apply_fixes.assert_called_once_with(fake_env, "UI/UIForms.dat", mismatches=[])
         self.assertEqual(len(out), len(b"UnityFS\0saved"))
+
+    def test_install_preserves_user_modified_file_before_overwriting_same_build(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        orig = b"original-bundle"
+        user = b"user-edited-bundle"
+        new_patched = b"new-patched-bundle"
+        _write(data_dir / REL, user)
+        _write(bdir / REL, orig)
+        state = {"ver": installer.STATE_VER, "buildid": "same-build", "time": 1, "files": {
+            REL: {"patched": hashlib.sha256(b"old-patched").hexdigest(),
+                  "orig": hashlib.sha256(orig).hexdigest(), "size": 1, "mtime": 1}
+        }}
+        _write(bdir / "state.json", json.dumps(state).encode("utf-8"))
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"same-build"\n}\n')
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(orig).hexdigest()}
+        }})
+        patch.apply.return_value = new_patched
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        self.assertEqual((data_dir / REL).read_bytes(), new_patched)
+        self.assertEqual((bdir / REL).read_bytes(), orig)
+        kept = data_dir / REL.rsplit("/", 1)[0] / (REL.rsplit("/", 1)[-1] + ".kpreserved")
+        self.assertTrue(kept.exists(), out.getvalue())
+        self.assertEqual(kept.read_bytes(), user)
+        self.assertIn("덮어쓰기 전에 보관", out.getvalue())
+        self.assertIn(str(kept), out.getvalue())
 
 
 if __name__ == "__main__":

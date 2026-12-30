@@ -229,7 +229,10 @@ class Patch:
             self.fonts(env)
         bundle = rel.removeprefix("StreamingAssets/")
         if bundle in UI_FIX_BUNDLES:
-            apply_ui_fixes(env, bundle)
+            ui_mismatches = []
+            apply_ui_fixes(env, bundle, mismatches=ui_mismatches)
+            for path, cur, expected in ui_mismatches:
+                print(f"    ※ UI 원문 불일치로 건너뜀: {path} (현재 {cur!r}, 기대 {expected!r})")
         if is_bundle:
             return xor(env.file.save(packer="lz4"), key)
         return env.file.save()
@@ -390,6 +393,15 @@ def install(game: Path, patch: Patch) -> bool:
             need_backup = was_updated  # True 면 새 원본, False 면 다른 방법으로 이미 패치됨
         else:
             need_backup = True
+        known_shas = (bak_sha, ent.get("patched"), ent.get("pending_sha"), info["sha256"])
+        if not need_backup and cur_sha not in known_shas:
+            # 원본·이 패치·교체 예정 해시 어디에도 없는 파일(사용자가 고친 번들 등)은
+            # 덮어쓰기 전에 따로 보관하고 어디에 두었는지 알린다.
+            keep = cur.with_name(cur.name + ".kpreserved")
+            if keep.exists():
+                keep = cur.with_name(f"{cur.name}.kpreserved.{int(time.time())}")
+            shutil.copy2(cur, keep)
+            print("    원본·패치 해시와 다른 파일을 덮어쓰기 전에 보관:", keep)
         if need_backup:
             # 첫 설치 또는 스팀 업데이트 후: 현재 파일이 (새) 원본
             if bak_sha:
@@ -424,6 +436,7 @@ def install(game: Path, patch: Patch) -> bool:
             print("오류: 패치 파일 교체 실패:", rel, e)
             if cleanup_error := _remove_tmp(tmp):
                 print("오류: 임시 파일 정리 실패:", cleanup_error)
+            print("설치가 중간에 멈췄습니다. 1번(설치)으로 다시 실행하면 남은 파일을 이어서 처리합니다.")
             return False
         st = cur.stat()
         state["files"][rel] = {"patched": patched_sha, "orig": bak_sha,

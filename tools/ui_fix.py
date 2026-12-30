@@ -290,8 +290,20 @@ def fix_ui_cns_keys(env, fixes: dict[str, tuple[str, str]], hierarchy=None) -> i
     return n
 
 
-def fix_ui_texts(env, rules: list[tuple], hierarchy=None) -> int:
-    """프리팹에 직접 들어 있는 정적 중국어 TMP m_text 를 한국어로 치환한다."""
+def _note_mismatch(mismatches, path: str, cur: str, expected: str) -> None:
+    entry = (path, cur, expected)
+    if mismatches is not None:
+        mismatches.append(entry)
+    else:
+        print(f"    ※ UI 원문 불일치로 건너뜀: {path} (현재 {cur!r}, 기대 {expected!r})")
+
+
+def fix_ui_texts(env, rules: list[tuple], hierarchy=None, mismatches=None) -> int:
+    """프리팹에 직접 들어 있는 정적 중국어 TMP m_text 를 한국어로 치환한다.
+
+    경로는 맞는데 현재 문구가 기대한 중국어 원문과 다르면 덮어쓰지 않고
+    mismatches(또는 표준 출력)에 목록으로 알린다.
+    """
     objs, go_comps, go_paths = hierarchy or _build_hierarchy(env)
     exact_rules: dict[str, list[tuple]] = {}
     glob_rules: list[tuple] = []
@@ -328,23 +340,25 @@ def fix_ui_texts(env, rules: list[tuple], hierarchy=None) -> int:
             continue
         for co, t in mbs:
             cur = t["m_text"]
-            for _, expected_zh, ko_text, overrides, allowed_cns in matched:
-                if cur != expected_zh:
-                    continue
-                if any(k not in allowed_cns for k in cns_keys):
-                    continue
-                t["m_text"] = ko_text
-                if overrides:
-                    for k, v in overrides.items():
-                        if k in t:
-                            t[k] = v
-                co.save_typetree(t)
-                n += 1
-                break
+            usable = [r for r in matched if not any(k not in r[4] for k in cns_keys)]
+            hit = next((r for r in usable if cur == r[1]), None)
+            if hit is None:
+                if usable:
+                    expected = " | ".join(dict.fromkeys(r[1] for r in usable))
+                    _note_mismatch(mismatches, path, cur, expected)
+                continue
+            _, expected_zh, ko_text, overrides, allowed_cns = hit
+            t["m_text"] = ko_text
+            if overrides:
+                for k, v in overrides.items():
+                    if k in t:
+                        t[k] = v
+            co.save_typetree(t)
+            n += 1
     return n
 
 
-def apply_ui_fixes(env, bundle: str) -> int:
+def apply_ui_fixes(env, bundle: str, mismatches=None) -> int:
     """번들에 등록된 스프라이트·언어 키·정적 텍스트 보정을 모두 적용한다."""
     n = 0
     if bundle in SPRITE_ASSET_FIXES:
@@ -356,5 +370,6 @@ def apply_ui_fixes(env, bundle: str) -> int:
         if need_cns:
             n += fix_ui_cns_keys(env, UI_CNS_KEY_FIXES[bundle], hierarchy=hierarchy)
         if need_txt:
-            n += fix_ui_texts(env, UI_TEXT_FIXES[bundle], hierarchy=hierarchy)
+            n += fix_ui_texts(env, UI_TEXT_FIXES[bundle], hierarchy=hierarchy,
+                              mismatches=mismatches)
     return n

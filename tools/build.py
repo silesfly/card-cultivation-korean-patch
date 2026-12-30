@@ -198,7 +198,10 @@ def main():
         if b in FONT_BUNDLES:
             patch_fonts(env, font_cache)
         if b in UI_FIX_BUNDLES:
-            print(f"  UI 보정 {apply_ui_fixes(env, b)}개 적용")
+            ui_mismatches = []
+            print(f"  UI 보정 {apply_ui_fixes(env, b, mismatches=ui_mismatches)}개 적용")
+            for path, cur, expected in ui_mismatches:
+                print(f"  ※ UI 원문 불일치로 건너뜀: {path} (현재 {cur!r}, 기대 {expected!r})")
         if not skip_images:
             n = patch_textures(env, image_specs.BY_BUNDLE.get(b, {}),
                                ko_loc if b in LANG_BUNDLES else None, boxes)

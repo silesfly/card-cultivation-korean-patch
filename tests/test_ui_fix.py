@@ -1,7 +1,9 @@
 """ui_fix.py 프리팹 하드코딩 텍스트/UICNSControl 누락 보정 및 신백 표기 통일 회귀 테스트."""
+import io
 import json
 import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -144,7 +146,7 @@ class UIFixTests(unittest.TestCase):
             {"path": "EnemyTipsForm/BaseTipsForm/bgImage/needHead/needText", "text": "需要材料"},
             {"path": "GameForm/BottomLeft/WuXingGenerationRestraint/Tex", "text": "五行生克"},
             {"path": "MapShowForm/minimap/Text/Text_SpiritMound", "text": "凝土墟"},
-            {"path": "MapShowForm/minimap/Text/Text_GoldStoneCity", "text": "金陵城", "cns_key": "jinlingcheng"},
+            {"path": "MapShowForm/minimap/Text/Text_MedicineGarden", "text": "药园", "cns_key": "yaoyuan"},
             {"path": "BaseTipsForm/bgImage/needHead/tips_paper_inner /Items/item/lack/lackText", "text": "缺"},
         ])
         ui_fix.apply_ui_fixes(env, "UI/UIForms.dat")
@@ -165,7 +167,7 @@ class UIFixTests(unittest.TestCase):
         self.assertEqual(texts["EnemyTipsForm/BaseTipsForm/bgImage/needHead/needText"]._data["m_text"], "필요 재료")
         self.assertEqual(texts["GameForm/BottomLeft/WuXingGenerationRestraint/Tex"]._data["m_text"], "오행 상성")
         self.assertEqual(texts["MapShowForm/minimap/Text/Text_SpiritMound"]._data["m_text"], "응토허")
-        self.assertEqual(texts["MapShowForm/minimap/Text/Text_GoldStoneCity"]._data["m_text"], "金陵城")
+        self.assertEqual(texts["MapShowForm/minimap/Text/Text_MedicineGarden"]._data["m_text"], "药园")
         lack = texts["BaseTipsForm/bgImage/needHead/tips_paper_inner /Items/item/lack/lackText"]._data
         self.assertEqual(lack["m_text"], "부족")
         self.assertEqual(lack["m_enableAutoSizing"], 1)
@@ -215,10 +217,26 @@ class UIFixTests(unittest.TestCase):
         env, texts, _ = make_hierarchy_env([
             {"path": "CollectBookFormItems/Center Screen/EmptyMsg", "text": "이미 다른 문구"},
         ])
-        changed = ui_fix.apply_ui_fixes(env, "UI/UIForms.dat")
+        mismatches = []
+        changed = ui_fix.apply_ui_fixes(env, "UI/UIForms.dat", mismatches=mismatches)
         self.assertEqual(changed, 0)
         self.assertEqual(texts["CollectBookFormItems/Center Screen/EmptyMsg"]._data["m_text"], "이미 다른 문구")
         self.assertEqual(texts["CollectBookFormItems/Center Screen/EmptyMsg"].saved, 0)
+        self.assertEqual(
+            mismatches,
+            [("CollectBookFormItems/Center Screen/EmptyMsg", "이미 다른 문구", "没有此境界的卡牌")],
+        )
+
+    def test_unexpected_text_mismatch_is_reported_without_list(self):
+        env, _, _ = make_hierarchy_env([
+            {"path": "CollectBookFormItems/Center Screen/EmptyMsg", "text": "다른 문구"},
+        ])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            changed = ui_fix.apply_ui_fixes(env, "UI/UIForms.dat")
+        self.assertEqual(changed, 0)
+        self.assertIn("UI 원문 불일치로 건너뜀", out.getvalue())
+        self.assertIn("CollectBookFormItems/Center Screen/EmptyMsg", out.getvalue())
 
     def test_ui_fix_bundles_cover_all_target_bundles(self):
         self.assertTrue({"UI/UIForms.dat", "Entities/Timer.dat", "Entities/Tips.dat"}.issubset(ui_fix.UI_FIX_BUNDLES))

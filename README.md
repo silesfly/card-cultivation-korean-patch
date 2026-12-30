@@ -82,7 +82,7 @@ translation/ko.json      최종 번역 (키 → 한국어, merge.py 가 생성)
 
 ## 작동 원리
 
-- 모든 게임 텍스트는 `StreamingAssets/LubanTables.dat` 안의 `lang_tbtextmapper` 테이블에 (키, 간체, 번체, 영어, 러시아어) 형태로 들어 있습니다. 영어 열을 한국어로 바꾸고, `lang_tblanguages`의 표시명을 `한국어`로 바꿉니다.
+- 대부분의 게임 텍스트는 `StreamingAssets/LubanTables.dat` 안의 `lang_tbtextmapper` 테이블에 (키, 간체, 번체, 영어, 러시아어) 형태로 들어 있습니다. 영어 열을 한국어로 바꾸고, `lang_tblanguages`의 표시명을 `한국어`로 바꿉니다. 테이블을 거치지 않고 UI 프리팹(`UIForms.dat`, `Timer.dat`, `Tips.dat`)에 중국어 원문이 직접 박혀 있거나 `UICNSControl` 키가 비어 있는 문구는 `tools/ui_fix.py`가 번들에서 직접 치환·보정합니다.
 - 기본 TMP 폰트 아틀라스에는 한글이 없지만, 누락 글자는 동적 폴백 폰트 `FangZhengLiBian_GBK_0_SDF_Fallback`이 원본 TTF에서 런타임 생성합니다. 그래서 그 TTF(`resources.assets`, `Entities/Timer.dat` 안의 Font)에 한글 글리프를 병합합니다.
 
 ## 빌드 & 설치 (개발용)
