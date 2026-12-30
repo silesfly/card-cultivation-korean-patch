@@ -266,7 +266,7 @@ def fix_sprite_assets(env, targets) -> int:
     return n
 
 
-def fix_ui_cns_keys(env, fixes: dict[str, tuple[str, str]], hierarchy=None) -> int:
+def fix_ui_cns_keys(env, fixes: dict[str, tuple[str, str]], hierarchy=None, mismatches=None) -> int:
     """빈 keyName 또는 오타 keyName 이 들어 있는 UICNSControl/EntityCNSControl 을 보정한다."""
     objs, go_comps, go_paths = hierarchy or _build_hierarchy(env)
     n = 0
@@ -283,10 +283,13 @@ def fix_ui_cns_keys(env, fixes: dict[str, tuple[str, str]], hierarchy=None) -> i
                 t = co.read_typetree()
             except Exception:
                 continue
-            if "keyName" in t and isinstance(t["keyName"], str) and t["keyName"] == old_key:
-                t["keyName"] = new_key
-                co.save_typetree(t)
-                n += 1
+            if "keyName" in t and isinstance(t["keyName"], str):
+                if t["keyName"] == old_key:
+                    t["keyName"] = new_key
+                    co.save_typetree(t)
+                    n += 1
+                elif t["keyName"] != new_key:
+                    _note_mismatch(mismatches, path, t["keyName"], old_key)
     return n
 
 
@@ -368,7 +371,8 @@ def apply_ui_fixes(env, bundle: str, mismatches=None) -> int:
     if need_cns or need_txt:
         hierarchy = _build_hierarchy(env)
         if need_cns:
-            n += fix_ui_cns_keys(env, UI_CNS_KEY_FIXES[bundle], hierarchy=hierarchy)
+            n += fix_ui_cns_keys(env, UI_CNS_KEY_FIXES[bundle], hierarchy=hierarchy,
+                                 mismatches=mismatches)
         if need_txt:
             n += fix_ui_texts(env, UI_TEXT_FIXES[bundle], hierarchy=hierarchy,
                               mismatches=mismatches)

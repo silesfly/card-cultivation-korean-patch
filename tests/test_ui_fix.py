@@ -135,6 +135,18 @@ class UIFixTests(unittest.TestCase):
         self.assertEqual(cns["BtnJoin/text_join"]._data["keyName"], "jiaruyuanwangdan")
         self.assertEqual(cns["PlayPic/playText"]._data["keyName"], "youxijieshao")
 
+    def test_ui_cns_unexpected_key_is_reported(self):
+        env, _, cns = make_hierarchy_env([
+            {"path": "PlayPic/playText", "text": "游戏介绍", "cns_key": "unexpected_key"},
+            {"path": "BtnJoin/text_join", "text": "加入愿望单", "cns_key": "jiaruyuanwangdan"},
+        ])
+        mismatches = []
+        changed = ui_fix.apply_ui_fixes(env, "UI/UIForms.dat", mismatches=mismatches)
+        self.assertEqual(changed, 0)
+        self.assertEqual(cns["PlayPic/playText"]._data["keyName"], "unexpected_key")
+        self.assertEqual(cns["BtnJoin/text_join"]._data["keyName"], "jiaruyuanwangdan")
+        self.assertEqual(mismatches, [("PlayPic/playText", "unexpected_key", "")])
+
     def test_howtoplay_and_sibling_missing_ui_texts(self):
         env, texts, cns = make_hierarchy_env([
             {"path": "HowToPlayForm/Center Screen/PlayGroup/PlayPic (8)/playText", "text": "探索", "cns_key": ""},

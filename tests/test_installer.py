@@ -634,6 +634,44 @@ class RestoreTests(unittest.TestCase):
         self.assertIn("덮어쓰기 전에 보관", out.getvalue())
         self.assertIn(str(kept), out.getvalue())
 
+    def test_same_build_reinstall_preserves_previous_user_modified_backup(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        a = b"user-edited-a"
+        b = b"user-edited-b"
+        _write(cur, a)
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"same-build"\n}\n')
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(b"release-original").hexdigest()}
+        }})
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        self.assertEqual((bdir / REL).read_bytes(), a)
+        self.assertEqual(cur.read_bytes(), b"patched:" + a)
+        # 같은 빌드에서 사용자 수정본 B로 다시 설치: 기존 백업 A를 보관하고 B로 갱신
+        cur.write_bytes(b)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        kept = cur.with_name(cur.name + ".kpreserved")
+        self.assertTrue(kept.exists(), out.getvalue())
+        self.assertEqual(kept.read_bytes(), a)
+        self.assertEqual((bdir / REL).read_bytes(), b)
+        self.assertIn(str(kept), out.getvalue())
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.restore(game), out.getvalue())
+        self.assertEqual(cur.read_bytes(), b)
+        self.assertEqual(kept.read_bytes(), a)
+
 
 if __name__ == "__main__":
     unittest.main()

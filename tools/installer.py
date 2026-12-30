@@ -319,6 +319,16 @@ def checked_state(game: Path, *, required=False) -> dict | None:
     return None
 
 
+def preserve_beside_game(cur: Path, src: Path, note: str) -> Path:
+    """게임 파일을 덮어쓰기 전에 지금 내용을 게임 파일 옆 .kpreserved 로 보관한다."""
+    keep = cur.with_name(cur.name + ".kpreserved")
+    if keep.exists():
+        keep = cur.with_name(f"{cur.name}.kpreserved.{int(time.time())}")
+    shutil.copy2(src, keep)
+    print(f"    {note}:", keep)
+    return keep
+
+
 def install(game: Path, patch: Patch) -> bool:
     data_dir = game / "CardCultivation_Data"
     bdir = game / BACKUP
@@ -397,14 +407,14 @@ def install(game: Path, patch: Patch) -> bool:
         if not need_backup and cur_sha not in known_shas:
             # 원본·이 패치·교체 예정 해시 어디에도 없는 파일(사용자가 고친 번들 등)은
             # 덮어쓰기 전에 따로 보관하고 어디에 두었는지 알린다.
-            keep = cur.with_name(cur.name + ".kpreserved")
-            if keep.exists():
-                keep = cur.with_name(f"{cur.name}.kpreserved.{int(time.time())}")
-            shutil.copy2(cur, keep)
-            print("    원본·패치 해시와 다른 파일을 덮어쓰기 전에 보관:", keep)
+            preserve_beside_game(cur, cur, "원본·패치 해시와 다른 파일을 덮어쓰기 전에 보관")
         if need_backup:
             # 첫 설치 또는 스팀 업데이트 후: 현재 파일이 (새) 원본
             if bak_sha:
+                if updated(cur) is not True:
+                    # 게임 빌드가 그대로면 기존 백업이 스팀 원본이 아닌 사용자 수정본이므로
+                    # 덮어쓰기 전에 게임 파일 옆에 보관한다.
+                    preserve_beside_game(cur, bak, "기존 백업이 배포 원본과 달라 덮어쓰기 전에 보관")
                 renewed.append(rel)
             bak.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(cur, bak)
