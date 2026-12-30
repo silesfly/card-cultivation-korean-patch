@@ -22,6 +22,33 @@ DIST = ROOT / "dist"
 PAYLOAD = DIST / "payload"
 EXE_NAME = "CardCultivation_KoreanPatch"
 
+# 직전 공개판 v2.4.1.0_beta-20261220 manifest의 게임 원본 SHA-256 (옛 state 순정 판별용)
+KNOWN_ORIGINALS = {
+    "StreamingAssets/ArtData/Card.dat": "1cecc0cec75bf918c55ae7d660293b03387b992115c42561be825eb864ad5e36",
+    "StreamingAssets/ArtData/Items.dat": "a4be37d21117c3a52daf2dc68a39a93a803f11788226e7c3b4103ebe3b1ab318",
+    "StreamingAssets/ArtData/Skill.dat": "d20c817764bbf52c5a82581f7dbf4cffdeb6cf516c7b3b8e719dc02009503b68",
+    "StreamingAssets/ArtData/Weapon.dat": "2f8f7d6560fae299e3eee9fd86a480600818f058734e19bd8e98b260ba653e3d",
+    "StreamingAssets/Effect.dat": "ae708964b75d88c564a96c9e394bbb07022ad739947a8b804f2bf907c8e6e0bb",
+    "StreamingAssets/Entities/Effect.dat": "59ccb8a04101aeeff8694787201acf9fe9833e33ba9996a8ca30a6055508260b",
+    "StreamingAssets/Entities/Timer.dat": "a95c8f63e09f5fb67d97350f815b1c859021066c0b29db309d709f6b95904e6a",
+    "StreamingAssets/Entities/Tips.dat": "84c91ee2821510c155d077c2053347a3459a473c25b77649681aca1b328281ac",
+    "StreamingAssets/Localization/ChineseSimplified.dat": "28c991fb346443a1ee39fcba67473a1f9278e2a8a58832d0b860a6b49487a447",
+    "StreamingAssets/Localization/ChineseTraditional.dat": "f685db1b9e1957348d7ebf9131d29edaeb633b96339039c6f9076981fb8d9dfe",
+    "StreamingAssets/Localization/English.dat": "775804e5a55a1c444bc8881ba5ef279002e7a19a6ccbb10a44e4f27727a41ed1",
+    "StreamingAssets/Localization/Russian.dat": "c1e0e204a1b7c516adbf76d0d9dcad17b35ae47163c7b3b2f63e08199eabc8fd",
+    "StreamingAssets/LubanTables.dat": "dff28bc8664f22f4f839bf3d33fc3ddf1468febd706b8cd4ff30b87642ec6395",
+    "StreamingAssets/UI/UIForms.dat": "affa0f74b7be87d8e757400517bcf678fa6f898fd3ce28601a7e2c4198d2b962",
+    "StreamingAssets/UI/UISprites/Card.dat": "e524317b3642493fac7ccc805c76882258db154d318083870086064d8a930c82",
+    "StreamingAssets/UI/UISprites/Common.dat": "2fbd5db288da751553369f1b477bade962d42f5528da4a9ecf9925f521d89cec",
+    "StreamingAssets/UI/UISprites/Guide.dat": "e77ac4301d3eeec1e49611a65bfead084cb5d244c605b4787a0253c1569c2182",
+    "StreamingAssets/UI/UISprites/Items.dat": "c400770e0de684f58c7f4893d5e03dc9626e7deeaf21c4ac4c55e949441586b8",
+    "StreamingAssets/UI/UISprites/Logos.dat": "a8bbea664663b6be3c3feef704e77da1cd6395e0c34d1d8610ec69a35a5a243f",
+    "StreamingAssets/UI/UISprites/Skill.dat": "4fe7cf135481ed5b4d1f1267549f6e9c6626466d9574efe77776a63b4b1862b1",
+    "StreamingAssets/UI/UISprites/Timer.dat": "891e33e2180cad669bbcdb54dc86f47f3d93dd2342f43a01a00f4ce6ae8113a3",
+    "StreamingAssets/UI/UISprites/Weapon.dat": "6d8b2f4b0f7ad3ab6b1ccb0bfb24becae897a824fd4b1bee13e0b89c69fafbac",
+    "resources.assets": "fc8657e6e14097aa8a95bbdc58382532d767e9f398cb6b5df434138dcc3c13e1",
+}
+
 
 def sha256_file(p):
     h = hashlib.sha256()
@@ -61,6 +88,7 @@ def make_payload(version):
     manifest = {
         "version": version,
         "files": {rel: {"sha256": sha256_file(original(rel))} for rel in files},
+        "known_originals": KNOWN_ORIGINALS,
         "images": images,
         "fonts": ["resources.assets", *("StreamingAssets/" + b for b in build.FONT_BUNDLES)],
     }
@@ -90,11 +118,12 @@ README = """카패수선전(卡牌修仙传, Card Cultivation) 한글 패치 v{v
 중단 상태에서 바로 2번(복구)을 실행하면 아직 처리하지 못한 새 원본 파일이 현재 파일 SHA-256 불일치로 감지되어 백업을 지우지 않고 보존합니다. 이 경우 1번으로 다시 설치하거나 스팀 무결성 검사 뒤 다시 설치하세요.
 상태·레거시 백업 읽기, 백업 폴더 탐색 또는 복구 검증에 실패하거나 미등록 파일이 있으면 백업을 지우지 않습니다.
 복구 후 백업 폴더 정리 중 오류가 발생해 일부만 남았을 수 있음(수동 확인 필요) 경고가 나오면 KoreanPatch_backup을 직접 확인하세요.
+게임 파일 옆에 .kpreserved(이미 있으면 .kpreserved.1, .kpreserved.2 ...) 파일이 생기면 원본·패치와 다른 파일을 덮어쓰기 전에 보관한 사본이므로, 게임과 패치가 정상인지 확인한 뒤에는 지워도 됩니다.
 
 [게임 업데이트 후]
 스팀 업데이트로 한글이 풀리면 exe 를 다시 실행해 1번을 선택하세요.
 게임을 지우고 다시 받을 필요 없이, 업데이트된 파일을 새 원본으로 백업하고 다시 패치합니다.
-설치가 중간에 중단돼도 1번(설치)으로 다시 실행하면 남은 파일을 이어서 처리하며 새 원본을 백업합니다.
+설치가 중간에 중단돼도 1번(설치)으로 다시 실행하면 남은 파일을 이어서 처리하며 새 원본을 백업합니다. 다만 최초 상태 기록(state.json) 전에 중단되면 이어서 처리할 기록이 없으므로 KoreanPatch_backup 폴더를 확인해야 합니다.
 중단 상태에서 2번(복구)을 바로 실행하면 아직 처리하지 못한 새 원본 파일이 해시 불일치로 감지되어 백업을 지우지 않고 보존합니다. 이때는 1번으로 다시 설치하거나 스팀 무결성 검사를 한 뒤 다시 설치하세요.
 
 [자동 재적용 (추천)]

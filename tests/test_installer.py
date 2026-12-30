@@ -672,6 +672,224 @@ class RestoreTests(unittest.TestCase):
         self.assertEqual(cur.read_bytes(), b)
         self.assertEqual(kept.read_bytes(), a)
 
+    def test_steam_update_after_first_install_preserves_user_modified_backup(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        user = b"user-edited-a"
+        new_orig = b"steam-updated-original-b"
+        _write(cur, user)
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"old-build"\n}\n')
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}
+        }})
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.install(game, patch))
+        self.assertEqual((bdir / REL).read_bytes(), user)
+        self.assertEqual(cur.read_bytes(), b"patched:" + user)
+        # 스팀 업데이트: 빌드 ID가 바뀌고 게임 파일이 새 원본 B로 교체됨
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"new-build"\n}\n')
+        _write(cur, new_orig)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        kept = cur.with_name(cur.name + ".kpreserved")
+        self.assertTrue(kept.exists(), out.getvalue())
+        self.assertEqual(kept.read_bytes(), user)
+        self.assertEqual((bdir / REL).read_bytes(), new_orig)
+        self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+        self.assertIn(str(kept), out.getvalue())
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.restore(game))
+        self.assertEqual(cur.read_bytes(), new_orig)
+        self.assertEqual(kept.read_bytes(), user)
+
+    def test_time_based_update_after_first_install_preserves_user_modified_backup(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        user = b"user-edited-a"
+        new_orig = b"time-updated-original-b"
+        _write(cur, user)
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}
+        }})
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.install(game, patch))
+        state = installer.load_state(bdir)
+        state["time"] = 1
+        installer.save_state(bdir, state, stamp=False)
+        # 빌드 ID 없이 수정 시각으로만 갱신을 판정하는 레거시 기록
+        _write(cur, new_orig)
+        os.utime(cur, (100, 100))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        self.assertIsNone(installer.steam_buildid(game))
+        kept = cur.with_name(cur.name + ".kpreserved")
+        self.assertTrue(kept.exists(), out.getvalue())
+        self.assertEqual(kept.read_bytes(), user)
+        self.assertEqual((bdir / REL).read_bytes(), new_orig)
+        self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+
+    def test_pristine_backup_not_preserved_and_flag_persists(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        orig = b"game-original"
+        new_orig = b"new-game-original"
+        _write(cur, orig)
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"old-build"\n}\n')
+        patch = mock.Mock(manifest={"files": {
+            REL: {"sha256": hashlib.sha256(orig).hexdigest()}
+        }})
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.install(game, patch))
+        state = installer.load_state(bdir)
+        self.assertIs(state["files"][REL].get("pristine"), True)
+        # 같은 빌드에서 교체가 중단돼도 pending 기록에 순정 표시가 남는다
+        real_replace = os.replace
+
+        def fail_game_replace(src, dst):
+            if dst == cur:
+                raise PermissionError("locked")
+            real_replace(src, dst)
+
+        patch.apply.side_effect = lambda rel, src: b"patched2:" + src.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            with mock.patch("installer.os.replace", fail_game_replace):
+                self.assertFalse(installer.install(game, patch))
+        state = installer.load_state(bdir)
+        self.assertIs(state["files"][REL].get("pristine"), True)
+        self.assertIn("pending_sha", state["files"][REL])
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(installer.install(game, patch))
+        self.assertIs(installer.load_state(bdir)["files"][REL].get("pristine"), True)
+        # 스팀 업데이트: 새 빌드 + 새 원본. 순정 표시가 있으므로 보관하지 않는다.
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"new-build"\n}\n')
+        _write(cur, new_orig)
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        patch.manifest = {"files": {REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}}}
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        self.assertEqual(list(cur.parent.glob("*.kpreserved*")), [])
+        self.assertEqual((bdir / REL).read_bytes(), new_orig)
+        self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+        self.assertIs(installer.load_state(bdir)["files"][REL].get("pristine"), True)
+
+    def test_old_state_without_pristine_uses_known_originals(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        game = root / "steamapps" / "common" / "Card Cultivation"
+        data_dir = game / "CardCultivation_Data"
+        bdir = game / installer.BACKUP
+        cur = data_dir / REL
+        old_orig = b"old-game-original"
+        new_orig = b"new-game-original"
+        patched = b"old-patched"
+        _write(cur, patched)
+        _write(bdir / REL, old_orig)
+        state = {"ver": installer.STATE_VER, "buildid": "old-build", "time": 1, "files": {
+            REL: {"patched": hashlib.sha256(patched).hexdigest(),
+                  "orig": hashlib.sha256(old_orig).hexdigest(),
+                  "size": len(patched), "mtime": 1}
+        }}
+        _write(bdir / "state.json", json.dumps(state).encode("utf-8"))
+        self.assertNotIn("pristine", installer.load_state(bdir)["files"][REL])
+        acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+        _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"new-build"\n}\n')
+        _write(cur, new_orig)
+        patch = mock.Mock(manifest={
+            "files": {REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}},
+            "known_originals": {REL: hashlib.sha256(old_orig).hexdigest()},
+        })
+        patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(installer.install(game, patch), out.getvalue())
+        self.assertEqual(list(cur.parent.glob("*.kpreserved*")), [])
+        self.assertEqual((bdir / REL).read_bytes(), new_orig)
+        self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+        self.assertIs(installer.load_state(bdir)["files"][REL].get("pristine"), True)
+
+    def test_old_state_without_pristine_or_known_originals_preserves_backup(self):
+        for label, known in (
+                ("no-list", None),
+                ("other-list", {"StreamingAssets/Test.dat": hashlib.sha256(b"unrelated").hexdigest()})):
+            with self.subTest(label=label):
+                td = tempfile.TemporaryDirectory()
+                self.addCleanup(td.cleanup)
+                root = Path(td.name)
+                game = root / "steamapps" / "common" / "Card Cultivation"
+                data_dir = game / "CardCultivation_Data"
+                bdir = game / installer.BACKUP
+                cur = data_dir / REL
+                user = b"user-edited-backup"
+                patched = b"old-patched"
+                new_orig = b"new-game-original"
+                _write(cur, patched)
+                _write(bdir / REL, user)
+                state = {"ver": installer.STATE_VER, "buildid": "old-build", "time": 1, "files": {
+                    REL: {"patched": hashlib.sha256(patched).hexdigest(),
+                          "orig": hashlib.sha256(user).hexdigest(),
+                          "size": len(patched), "mtime": 1}
+                }}
+                _write(bdir / "state.json", json.dumps(state).encode("utf-8"))
+                acf = game.parent.parent / f"appmanifest_{installer.APPID}.acf"
+                _write(acf, b'"AppState"\n{\n\t"buildid"\t\t"new-build"\n}\n')
+                _write(cur, new_orig)
+                manifest = {"files": {REL: {"sha256": hashlib.sha256(new_orig).hexdigest()}}}
+                if known is not None:
+                    manifest["known_originals"] = known
+                patch = mock.Mock(manifest=manifest)
+                patch.apply.side_effect = lambda rel, src: b"patched:" + src.read_bytes()
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertTrue(installer.install(game, patch), out.getvalue())
+                kept = cur.with_name(cur.name + ".kpreserved")
+                self.assertTrue(kept.exists(), out.getvalue())
+                self.assertEqual(kept.read_bytes(), user)
+                self.assertIn("순정본임을 확인할 수 없어", out.getvalue())
+                self.assertIn("덮어쓰기 전에 보관", out.getvalue())
+                self.assertEqual((bdir / REL).read_bytes(), new_orig)
+                self.assertEqual(cur.read_bytes(), b"patched:" + new_orig)
+
+    def test_preserve_beside_game_uses_next_number_when_name_taken(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        cur = root / "UIForms.dat"
+        srcs = [root / f"src{i}" for i in range(3)]
+        _write(cur, b"current")
+        for i, src in enumerate(srcs):
+            _write(src, f"saved-{i}".encode())
+        with mock.patch("installer.time.time", return_value=1700000000):
+            with redirect_stdout(io.StringIO()):
+                kept = [installer.preserve_beside_game(cur, src, f"보관 {i}") for i, src in enumerate(srcs)]
+        self.assertEqual([p.name for p in kept], [
+            "UIForms.dat.kpreserved", "UIForms.dat.kpreserved.1", "UIForms.dat.kpreserved.2"])
+        self.assertEqual([p.read_bytes() for p in kept], [f"saved-{i}".encode() for i in range(3)])
+        self.assertEqual(cur.read_bytes(), b"current")
+
 
 if __name__ == "__main__":
     unittest.main()

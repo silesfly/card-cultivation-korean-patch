@@ -242,7 +242,8 @@ class Patch:
 # {"ver": 2, "buildid": 설치 때 스팀 빌드, "time": 마지막 기록 시각,
 #  "started_buildid": 최초 설치 시작 때 스팀 빌드, "started_time": 최초 설치 시작 시각
 #  (중단 재시도 판정용, 설치 완료 시 정리),
-#  "files": {rel: {"patched": 확정 패치 sha, "pending_sha": 교체 예정 sha, "orig": 백업 sha, "size", "mtime"}}}
+#  "files": {rel: {"patched": 확정 패치 sha, "pending_sha": 교체 예정 sha, "orig": 백업 sha,
+#  "size", "mtime", "pristine": 백업이 manifest 원본 해시와 같은지(순정 표시, 옛 기록에는 없음)}}}
 # v1.0.x 는 {rel: 패치된 파일 sha} 만 있었다 (legacy).
 def load_state(bdir: Path, *, required=False) -> dict:
     p = bdir / "state.json"
@@ -322,8 +323,10 @@ def checked_state(game: Path, *, required=False) -> dict | None:
 def preserve_beside_game(cur: Path, src: Path, note: str) -> Path:
     """게임 파일을 덮어쓰기 전에 지금 내용을 게임 파일 옆 .kpreserved 로 보관한다."""
     keep = cur.with_name(cur.name + ".kpreserved")
-    if keep.exists():
-        keep = cur.with_name(f"{cur.name}.kpreserved.{int(time.time())}")
+    n = 1
+    while keep.exists():
+        keep = cur.with_name(f"{cur.name}.kpreserved.{n}")
+        n += 1
     shutil.copy2(src, keep)
     print(f"    {note}:", keep)
     return keep
@@ -363,6 +366,7 @@ def install(game: Path, patch: Patch) -> bool:
     # 후속 파일이 "업데이트 안 됨"으로 오인되어 기존 백업으로 새 원본을
     # 덮어쓸 수 있다.
     files = patch.manifest["files"]
+    known_originals = patch.manifest.get("known_originals") or {}
     mismatch, renewed = [], []
     for i, (rel, info) in enumerate(files.items(), 1):
         cur = data_dir / rel
@@ -388,6 +392,9 @@ def install(game: Path, patch: Patch) -> bool:
                     print("오류: 레거시 백업 읽기 실패:", rel, e)
                     print("백업을 지우지 않고 보존했습니다:", bdir)
                     return False
+        bak_known_original = bak_sha is not None and (
+            bak_sha == info["sha256"] or bak_sha == known_originals.get(rel))
+        pristine = ent.get("pristine") is True or bak_known_original
         is_patch = cur_sha in (ent.get("patched"), ent.get("pending_sha"))
         if is_patch and not bak_sha:
             print("오류: 패치본에 대응하는 원본 백업이 없습니다:", rel)
@@ -411,20 +418,25 @@ def install(game: Path, patch: Patch) -> bool:
         if need_backup:
             # 첫 설치 또는 스팀 업데이트 후: 현재 파일이 (새) 원본
             if bak_sha:
-                if updated(cur) is not True:
-                    # 게임 빌드가 그대로면 기존 백업이 스팀 원본이 아닌 사용자 수정본이므로
+                if not pristine:
+                    # 순정본임을 확인할 수 없는 기존 백업은 스팀 업데이트 여부와 상관없이
                     # 덮어쓰기 전에 게임 파일 옆에 보관한다.
-                    preserve_beside_game(cur, bak, "기존 백업이 배포 원본과 달라 덮어쓰기 전에 보관")
+                    note = ("기존 백업이 순정본임을 확인할 수 없어 덮어쓰기 전에 보관"
+                            if known_originals else
+                            "기존 백업이 순정본임을 확인할 수 없어(옛 판 원본 해시 목록 없음) 덮어쓰기 전에 보관")
+                    preserve_beside_game(cur, bak, note)
                 renewed.append(rel)
             bak.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(cur, bak)
             bak_sha = cur_sha
+            pristine = cur_sha == info["sha256"] or cur_sha == known_originals.get(rel)
             if rel == "resources.assets":  # 리소스 스트림 파일도 원본 옆에 있어야 읽힘
                 ress = data_dir / "resources.assets.resS"
                 if ress.exists():
                     shutil.copy2(ress, bdir / "resources.assets.resS")
             # 백업 생성 직후 state.json 을 원자적으로 갱신해 등록 전 크래시 윈도우를 줄인다.
-            state["files"][rel] = {"patched": None, "orig": bak_sha}
+            state["files"][rel] = {"patched": None, "orig": bak_sha,
+                                   "pristine": pristine}
             save_state(bdir, state, stamp=False)
         if rel == "resources.assets":
             ress = data_dir / "resources.assets.resS"
@@ -436,7 +448,8 @@ def install(game: Path, patch: Patch) -> bool:
         patched_sha = hashlib.sha256(out).hexdigest()
         # 직전 교체 직후 중단됐다면 디스크에서 확인한 pending 값을 이번 확정값으로 승격한다.
         state["files"][rel] = {"patched": cur_sha if is_patch else None,
-                               "pending_sha": patched_sha, "orig": bak_sha}
+                               "pending_sha": patched_sha, "orig": bak_sha,
+                               "pristine": pristine}
         save_state(bdir, state, stamp=False)
         tmp = cur.with_suffix(cur.suffix + ".kptmp")
         try:
@@ -450,7 +463,8 @@ def install(game: Path, patch: Patch) -> bool:
             return False
         st = cur.stat()
         state["files"][rel] = {"patched": patched_sha, "orig": bak_sha,
-                               "size": st.st_size, "mtime": st.st_mtime_ns}
+                               "size": st.st_size, "mtime": st.st_mtime_ns,
+                               "pristine": pristine}
         save_state(bdir, state, stamp=False)
     state["buildid"] = buildid
     state.pop("started_buildid", None)
